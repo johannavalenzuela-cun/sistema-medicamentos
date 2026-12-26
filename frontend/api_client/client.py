@@ -7,8 +7,10 @@ siguen funcionando igual pero los datos viven en el backend (PostgreSQL).
 
 import os
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 import httpx
 
 from api_client import serializers as s
@@ -19,6 +21,20 @@ from models.reminder import Reminder
 from models.reminder_event import ReminderEvent
 from models.schedule import Schedule
 from models.user_profile import UserProfile
+
+current_dir = Path(__file__).resolve().parent
+
+env_path = next(
+    (parent / ".env" for parent in [current_dir, *current_dir.parents]
+     if (parent / ".env").is_file()),
+    None
+)
+
+if env_path:
+    load_dotenv(env_path, override=True)
+    print(f".env encontrado: {env_path}")
+else:
+    print("ERROR: No se encontró el archivo .env")
 
 DEFAULT_API_URL = os.getenv("HEALTH_API_URL", "http://127.0.0.1:8000")
 
