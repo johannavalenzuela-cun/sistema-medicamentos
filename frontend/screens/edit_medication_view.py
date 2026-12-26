@@ -1,6 +1,8 @@
 import flet as ft
 
+from screens.intake_card import intake_card
 from screens.medication_form import MedicationForm, save_bar
+from screens.reminder_card import reminder_card
 from ui import components as ui
 from ui.formatting import days_summary, times_summary
 from ui.layout import app_view
@@ -66,6 +68,6 @@ def edit_medication_view(page, med_id: str) -> ft.View:
         title="Editar medicamento",
         back=page.show_medications,
         actions=[ui.icon_button("trash3", delete_medication, "Eliminar medicamento", color=colors().danger)],
-        body=form.controls(extra=[schedule_card]),
+        body=form.controls(extra=[schedule_card, reminder_card(page, med.id, sched), intake_card(page, med.id)]),
         bottom_bar=save_bar(page.show_medications, save_medication, "Guardar cambios"),
     )
