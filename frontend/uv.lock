@@ -370,6 +370,7 @@ dependencies = [
     { name = "flet-web" },
     { name = "httpx" },
     { name = "matplotlib" },
+    { name = "python-dotenv" },
 ]
 
 [package.dev-dependencies]
@@ -389,6 +390,7 @@ requires-dist = [
     { name = "flet-web", specifier = "==0.28.3" },
     { name = "httpx", specifier = ">=0.28" },
     { name = "matplotlib", specifier = "==3.10.9" },
+    { name = "python-dotenv", specifier = ">=1.2.4" },
 ]
 
 [package.metadata.requires-dev]
