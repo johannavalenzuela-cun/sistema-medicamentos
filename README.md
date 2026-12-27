@@ -30,7 +30,7 @@ frontend/   App Flet (escritorio / web / móvil) que consume la API
 
 Requisitos: Python 3.12, [uv](https://docs.astral.sh/uv/) y PostgreSQL (probado con la versión 18, instalado como servicio de Windows; no se usa Docker).
 
-Todos los comandos son para **Git Bash** y se ejecutan desde la carpeta raíz del proyecto (`Health-Tracker-App-copia`).
+Todos los comandos son para **Git Bash** y se ejecutan desde la carpeta raíz del proyecto (`Health-Tracker-App`).
 
 ### Preparación (una sola vez)
 
@@ -44,8 +44,9 @@ cp .env.example .env
 python -m uv sync
 cd ..
 
-# 3. Instalación del frontend
+# 3. Configuración e instalación del frontend
 cd frontend
+cp .env.example .env
 python -m uv sync
 cd ..
 ```
@@ -56,7 +57,7 @@ Se crean el usuario `health_app` y las bases `health_tracker` (la de la app) y `
 
 La API siempre debe estar encendida primero. Cada parte va en **su propia terminal** y se detiene con `Ctrl+C`.
 
-La API se levanta en el puerto **8001**. El 8000 se deja libre porque lo suelen usar otros proyectos (otra API con uvicorn, por ejemplo) y, si está ocupado, la app termina hablando con la API equivocada. Los dos frontends reciben la dirección de la API en la variable `HEALTH_API_URL`.
+La API se levanta en el puerto **8001**. El 8000 se deja libre porque lo suelen usar otros proyectos (otra API con uvicorn, por ejemplo) y, si está ocupado, la app termina hablando con la API equivocada. Los dos frontends reciben la dirección de la API en la variable `HEALTH_API_URL`, que se guarda en `frontend/.env` (copiado de `frontend/.env.example`).
 
 **Terminal 1: backend (API)**
 ```bash
@@ -103,10 +104,17 @@ cd backend
 "/c/Program Files/PostgreSQL/18/bin/psql.exe" -U health_app -d health_tracker -f scripts/migrar_autenticacion.sql
 ```
 
+**Si ya tenías la base de datos creada antes de los roles** (usuario normal y usuario pro), hay que agregar la columna `role` una vez. Este script no borra datos y se puede ejecutar más de una vez:
+
+```bash
+cd backend
+"/c/Program Files/PostgreSQL/18/bin/psql.exe" -U health_app -d health_tracker -f scripts/agregar_rol_users.sql
+```
+
 ### Si algo falla
 - **Error 500 o pantalla en blanco justo después de ingresar, tras actualizar el código:** falta actualizar la base de datos (ver el final de "Cuentas de usuario").
 - **"No se pudo conectar con el servidor" con la API apagada:** encenderla (terminal 1) y presionar **Reintentar**.
-- **"No se pudo conectar con el servidor" con la API encendida:** el frontend está apuntando a otro puerto. Revisar que el comando lleve `HEALTH_API_URL` con el mismo puerto de la terminal 1. Sin esa variable el frontend busca la API en `http://127.0.0.1:8000`. Para confirmar qué API responde, abrir http://127.0.0.1:8001/docs: deben aparecer las rutas `/medications` y `/appointments`.
+- **"No se pudo conectar con el servidor" con la API encendida:** el frontend está apuntando a otro puerto. Revisar que `HEALTH_API_URL` (en `frontend/.env` o en el comando) tenga el mismo puerto de la terminal 1. Sin esa variable el frontend busca la API en `http://127.0.0.1:8001`. Para confirmar qué API responde, abrir http://127.0.0.1:8001/docs: deben aparecer las rutas `/medications` y `/appointments`.
 - **"error while attempting to bind on address" o "solo se permite un uso de cada dirección":** ese puerto ya está ocupado, normalmente por otra copia de la API o de la web que quedó abierta. Cerrarla con `Ctrl+C` en su terminal, o usar otro puerto (`--port 8002` en la API y el mismo número en `HEALTH_API_URL`, o `FLET_SERVER_PORT=8551` en la web).
 
 ## Pruebas
@@ -115,6 +123,14 @@ cd backend
 (cd backend  && python -m uv run pytest)   # las pruebas de la API usan health_tracker_test
 (cd frontend && python -m uv run pytest)
 ```
+
+## Documentación
+
+La documentación del proyecto está en la carpeta [`docs/`](docs/):
+
+- [`docs/uml/`](docs/uml/): diagramas UML en draw.io (arquitectura, casos de uso, clases, componentes, despliegue y secuencia).
+- [`docs/pruebas/`](docs/pruebas/): casos de prueba, colección de Postman y capturas.
+- [`docs/metricas/`](docs/metricas/): resultados de SonarQube, ruff y cobertura, y el registro de errores (Excel y CSV).
 
 ---
 
