@@ -10,8 +10,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from dotenv import load_dotenv
 import httpx
+from dotenv import load_dotenv
 
 from api_client import serializers as s
 from models.appointment import Appointment
@@ -31,12 +31,12 @@ env_path = next(
 )
 
 if env_path:
-    load_dotenv(env_path, override=True)
+    load_dotenv(env_path)
     print(f".env encontrado: {env_path}")
 else:
     print("ERROR: No se encontró el archivo .env")
 
-DEFAULT_API_URL = os.getenv("HEALTH_API_URL", "http://127.0.0.1:8000")
+DEFAULT_API_URL = os.getenv("HEALTH_API_URL", "http://127.0.0.1:8001")
 
 
 class ApiError(Exception):
