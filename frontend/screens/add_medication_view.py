@@ -2,6 +2,7 @@ from typing import Any
 
 import flet as ft
 
+from api_client.client import ApiError
 from screens.medication_form import MedicationForm, save_bar
 from ui import components as ui
 from ui.layout import app_view
@@ -18,7 +19,11 @@ def add_medication_view(page: Any) -> ft.View:
         # Critical: force Flet to sync TextField values.
         page.update()
 
-        page.medication_repo.add(form.to_medication(schedule=[]))
+        try:
+            page.medication_repo.add(form.to_medication(schedule=[]))
+        except ApiError as error:
+            ui.notify(page, str(error), "danger")
+            return
         page.show_medications()
         ui.notify(page, "Medicamento guardado")
 

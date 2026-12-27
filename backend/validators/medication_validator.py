@@ -22,6 +22,7 @@ class MedicationValidator:
         MedicationValidator._validate_name(med)
         # Confirm dosage information is present and valid.
         MedicationValidator._validate_dosage(med)
+        MedicationValidator._validate_description(med)
         # Validate notes (optional) ensuring they are a string.
         MedicationValidator._validate_notes(med)
         # Verify the medication id is valid. usually auto generated.
@@ -52,6 +53,13 @@ class MedicationValidator:
         # Optional: enforce a reasonable length limit.
         if len(med.dosage) > 50:
             raise MedicationValidationError("La dosis es demasiado larga (máximo 50 caracteres).")
+
+    @staticmethod
+    def _validate_description(med: Medication):
+        if med.description and len(med.description) > 500:
+            raise MedicationValidationError(
+                "La descripción es demasiado larga (máximo 500 caracteres)."
+            )
 
     @staticmethod
     def _validate_notes(med: Medication):

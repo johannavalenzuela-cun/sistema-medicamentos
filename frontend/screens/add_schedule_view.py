@@ -1,5 +1,6 @@
 import flet as ft
 
+from api_client.client import ApiError
 from screens.medication_form import save_bar
 from screens.schedule_form import ScheduleForm
 from ui import components as ui
@@ -15,7 +16,14 @@ def add_schedule_view(page, med_id: str) -> ft.View:
         page.show_edit_medication(med_id)
 
     def save_schedule(e):
-        page.schedule_repo.add(form.to_schedule())
+        try:
+            page.schedule_repo.add(form.to_schedule())
+        except ValueError:
+            ui.notify(page, "Revisa las horas (HH:MM) y las fechas (AAAA-MM-DD).", "danger")
+            return
+        except ApiError as error:
+            ui.notify(page, str(error), "danger")
+            return
         back()
         ui.notify(page, "Horario creado")
 
