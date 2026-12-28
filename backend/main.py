@@ -25,16 +25,20 @@ from data.database import init_db
 from data.errors import DatabaseError, NotFoundError
 from data.user_repository import UsernameTakenError
 from services.auth_service import AccountLockedError, AuthError, AuthValidationError
+from validators.appointment_validator import AppointmentValidationError
 from validators.intake_log_validator import IntakeLogValidationError
 from validators.medication_validator import MedicationValidationError
 from validators.reminder_validator import ReminderValidationError
 from validators.schedule_validator import ScheduleValidationError
+from validators.user_profile_validator import UserProfileValidationError
 
 VALIDATION_ERRORS = (
     MedicationValidationError,
     ScheduleValidationError,
     ReminderValidationError,
     IntakeLogValidationError,
+    AppointmentValidationError,
+    UserProfileValidationError,
     AuthValidationError,
 )
 

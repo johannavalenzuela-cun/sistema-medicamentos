@@ -12,6 +12,7 @@ from data.tables import AppointmentRow
 
 # Import Models.
 from models.appointment import Appointment
+from validators.appointment_validator import AppointmentValidator
 
 
 class AppointmentRepositoryProtocol(Protocol):
@@ -40,6 +41,7 @@ class AppointmentRepository(AppointmentRepositoryProtocol):
     def add(self, appointment: Appointment) -> Appointment:
         """Insert the given Appointment and return it with its ID."""
 
+        AppointmentValidator.validate(appointment)
         if not appointment.id:
             appointment.id = str(uuid.uuid4())
     
@@ -85,6 +87,7 @@ class AppointmentRepository(AppointmentRepositoryProtocol):
     def update(self, appointment: Appointment) -> Appointment:
         """Overwrite the stored Appointment with the new state."""
 
+        AppointmentValidator.validate(appointment)
         row = self._get_row(appointment.id)
         if row is None:
             raise NotFoundError(f"Appointment with id {appointment.id} not found")

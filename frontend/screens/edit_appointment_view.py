@@ -2,6 +2,7 @@ from typing import Any
 
 import flet as ft
 
+from api_client.client import ApiError
 from screens.appointment_form import AppointmentForm
 from screens.medication_form import save_bar
 from ui import components as ui
@@ -27,7 +28,11 @@ def edit_appointment_view(page: Any, appointment_id: str) -> ft.View:
     form = AppointmentForm(appt)
 
     def save_changes(e):
-        page.appointment_repo.update(form.fill(appt))
+        try:
+            page.appointment_repo.update(form.fill(appt))
+        except ApiError as error:
+            ui.notify(page, str(error), "danger")
+            return
         page.show_appointments()
         ui.notify(page, "Cita actualizada")
 

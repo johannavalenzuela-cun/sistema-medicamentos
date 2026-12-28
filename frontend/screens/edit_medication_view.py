@@ -1,5 +1,6 @@
 import flet as ft
 
+from api_client.client import ApiError
 from screens.intake_card import intake_card
 from screens.medication_form import MedicationForm, save_bar
 from screens.reminder_card import reminder_card
@@ -23,7 +24,11 @@ def edit_medication_view(page, med_id: str) -> ft.View:
     def save_medication(e):
         """Guarda los cambios y vuelve a la lista."""
 
-        page.medication_repo.update(form.to_medication(id=med.id, created_at=med.created_at))
+        try:
+            page.medication_repo.update(form.to_medication(id=med.id, created_at=med.created_at))
+        except ApiError as error:
+            ui.notify(page, str(error), "danger")
+            return
         page.show_medications()
         ui.notify(page, "Medicamento actualizado")
 

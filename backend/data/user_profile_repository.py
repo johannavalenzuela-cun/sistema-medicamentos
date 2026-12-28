@@ -7,6 +7,7 @@ from data.tables import UserProfileRow
 
 # Import Models.
 from models.user_profile import UserProfile
+from validators.user_profile_validator import UserProfileValidator
 
 
 class UserProfileRepository:
@@ -43,6 +44,7 @@ class UserProfileRepository:
     def save_profile(self, profile: UserProfile) -> UserProfile:
         """Insert or update the user's profile."""
 
+        UserProfileValidator.validate(profile)
         row = self._get_row()
         now = datetime.now(UTC)
 
