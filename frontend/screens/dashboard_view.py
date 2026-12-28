@@ -17,7 +17,9 @@ def dashboard_view(page: Any) -> ft.View:
     active_schedules = [s for m in active_meds for s in m.schedule if s.is_active]
     next_appointments = upcoming(page.appointment_repo.get_all(), today)
     profile = page.db.user_profile.get_profile()
+    # Si el perfil aún no tiene nombre, se saluda con el usuario de la cuenta.
     name = (profile.name or "").split(" ")[0] if profile else ""
+    name = name or page.db.auth.username or ""
 
     stats = ft.ResponsiveRow(
         [

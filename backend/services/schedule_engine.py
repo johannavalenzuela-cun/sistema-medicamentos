@@ -23,8 +23,8 @@ class ScheduleEngine:
 
     def generate_dose_events(self, schedule: Schedule) -> list[datetime]:
         """
-        Generate all dose times between start_date and end_date.
-        supports frequencies: Daily or specific times per day.
+        Genera las dosis entre start_date y end_date.
+        Diaria: todos los días. Semanal o personalizada: solo los días elegidos (0 = lunes).
         """
 
         if schedule.end_date is None:
@@ -35,7 +35,12 @@ class ScheduleEngine:
         current = schedule.start_date
         end = schedule.end_date
 
+        only_some_days = schedule.frequency != "daily" and schedule.days_of_week
+
         while current <= end:
+            if only_some_days and current.weekday() not in schedule.days_of_week:
+                current += timedelta(days=1)
+                continue
             for dt in schedule.times:
                 # Ensure combined datetime explicitly includes UTC timezone
                 dose_dt = datetime.combine(current, dt, tzinfo=UTC)

@@ -1,5 +1,6 @@
 """Configuración del backend, leída de variables de entorno o del archivo .env."""
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,9 +21,8 @@ class Settings(BaseSettings):
     # Orígenes permitidos para CORS (el frontend web de Flet, por ejemplo).
     cors_origins: list[str] = ["*"]
 
-    # Clave que firma los tokens. Esta es solo para desarrollo: la real va en .env.
-    # secret_key: str = "clave-de-desarrollo-cambiar-en-el-archivo-env"
-    secret_key: str = "clave-de-desarrollo-cambiar-en-el-archivo-env"
+    # Clave que firma los tokens. Es obligatoria: va en .env o en el entorno (SECRET_KEY).
+    secret_key: str = Field(min_length=32)
     token_minutes: int = 720  # lo que dura una sesión
     max_failed_attempts: int = 5  # fallos antes de bloquear la cuenta
     lock_minutes: int = 15
