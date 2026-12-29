@@ -1,0 +1,237 @@
+newman
+
+Health Tracker API
+
+□ 1. Sistema
+└ API en linea
+  GET https://sistema-medicamentos-e6v1.onrender.com/health [200 OK, 374B, 277ms]
+  √  Responde 200
+  √  Estado ok
+
+□ 2. Autenticacion
+└ Registrar usuario nuevo
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/register [201 Created, 624B, 3.1s]
+  √  Responde 201
+
+└ Registrar usuario repetido
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/register [409 Conflict, 416B, 193ms]
+  √  Responde 409
+
+└ Registrar con clave corta
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/register [422 Unprocessable Entity, 438B, 177ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Login con clave incorrecta
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/login [401 Unauthorized, 416B, 1570ms]
+  √  Responde 401
+
+└ Login correcto
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/login [200 OK, 619B, 1514ms]
+  √  Responde 200
+  √  Entrega token
+
+└ Ver mi usuario
+  GET https://sistema-medicamentos-e6v1.onrender.com/auth/me [200 OK, 448B, 196ms]
+  √  Responde 200
+  √  Rol user
+
+└ Pedir datos sin token
+  GET https://sistema-medicamentos-e6v1.onrender.com/medications [401 Unauthorized, 462B, 182ms]
+  √  Responde 401
+
+□ 3. Medicamentos
+└ Crear medicamento
+  POST https://sistema-medicamentos-e6v1.onrender.com/medications [201 Created, 609B, 213ms]
+  √  Responde 201
+
+└ Crear medicamento sin nombre
+  POST https://sistema-medicamentos-e6v1.onrender.com/medications [422 Unprocessable Entity, 438B, 188ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Listar medicamentos
+  GET https://sistema-medicamentos-e6v1.onrender.com/medications [200 OK, 606B, 210ms]
+  √  Responde 200
+  √  Solo ve el suyo
+
+└ Editar medicamento
+  PUT https://sistema-medicamentos-e6v1.onrender.com/medications/25bf5861-d5a7-4375-9370-3e665e2d9f5f [200 OK, 619B, 194ms]
+  √  Responde 200
+  √  Dosis actualizada
+
+□ 4. Horarios
+└ Crear horario semanal lunes y jueves
+  POST https://sistema-medicamentos-e6v1.onrender.com/schedules [201 Created, 637B, 205ms]
+  √  Responde 201
+
+└ Crear horario sin horas
+  POST https://sistema-medicamentos-e6v1.onrender.com/schedules [422 Unprocessable Entity, 571B, 195ms]
+  √  Responde 422
+
+└ Ver horarios del medicamento
+  GET https://sistema-medicamentos-e6v1.onrender.com/medications/25bf5861-d5a7-4375-9370-3e665e2d9f5f/schedules [200 OK, 635B, 172ms]
+  √  Responde 200
+  √  Un horario
+
+□ 5. Recordatorios
+└ Crear recordatorio
+  POST https://sistema-medicamentos-e6v1.onrender.com/reminders [201 Created, 563B, 214ms]
+  √  Responde 201
+
+└ Ver proximas dosis
+  GET https://sistema-medicamentos-e6v1.onrender.com/reminders/upcoming [200 OK, 3.5kB, 259ms]
+  √  Responde 200
+
+□ 6. Tomas
+└ Registrar toma
+  POST https://sistema-medicamentos-e6v1.onrender.com/intake-logs [201 Created, 605B, 208ms]
+  √  Responde 201
+
+└ Registrar toma con cantidad 0
+  POST https://sistema-medicamentos-e6v1.onrender.com/intake-logs [201 Created, 605B, 208ms]
+  1. Responde 422
+  2. Mensaje claro
+
+□ 7. Citas
+└ Crear cita
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [201 Created, 493B, 181ms]
+  √  Responde 201
+
+└ Crear cita con fecha que no existe
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [201 Created, 490B, 196ms]
+  3. Responde 422
+  4. Mensaje claro
+
+└ Crear cita con hora invalida
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [201 Created, 489B, 174ms]
+  5. Responde 422
+  6. Mensaje claro
+
+└ Crear segunda cita
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [403 Forbidden, 515B, 176ms]
+  7. Responde 201
+
+└ Crear tercera cita
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [403 Forbidden, 515B, 170ms]
+  8. Responde 201
+
+└ Cuarta cita de usuario normal (limite)
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [403 Forbidden, 515B, 194ms]
+  √  Responde 403
+
+□ 8. Perfil
+└ Guardar perfil
+  PUT https://sistema-medicamentos-e6v1.onrender.com/profile [200 OK, 626B, 215ms]
+  √  Responde 200
+
+└ Guardar perfil con zona horaria invalida
+  PUT https://sistema-medicamentos-e6v1.onrender.com/profile [200 OK, 610B, 184ms]
+  9. Responde 422
+ 10. Mensaje claro
+
+└ Ver perfil
+  GET https://sistema-medicamentos-e6v1.onrender.com/profile [200 OK, 610B, 164ms]
+  √  Responde 200
+  √  Nombre guardado
+
+□ 9. Limpieza
+└ Borrar toma
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/intake-logs/71dfe752-7a0d-49c4-a0b8-705e32012da1 [204 No Content, 347B, 194ms]
+  √  Responde 204
+
+└ Borrar recordatorio
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/reminders/f5671b1f-f96b-478e-906d-cc1623ea1651 [204 No Content, 347B, 197ms]
+  √  Responde 204
+
+└ Borrar horarios
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/medications/25bf5861-d5a7-4375-9370-3e665e2d9f5f/schedules [204 No Content, 347B, 198ms]
+  √  Responde 204
+
+└ Borrar medicamento
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/medications/25bf5861-d5a7-4375-9370-3e665e2d9f5f [204 No Content, 347B, 168ms]
+  √  Responde 204
+
+└ Borrar cita 1
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/appointments/67f2a1ac-73c0-42af-8794-301082c4bca9 [204 No Content, 347B, 167ms]
+  √  Responde 204
+
+└ Borrar cita 2
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/appointments/null [204 No Content, 347B, 167ms]
+  √  Responde 204
+
+└ Borrar cita 3
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/appointments/null [204 No Content, 347B, 197ms]
+  √  Responde 204
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 35 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 35 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 48 │                 10 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 15.3s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 7.8kB (approx)                               │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 357ms [min: 164ms, max: 3.1s, s.d.: 577ms] │
+└───────────────────────────────────────────────────────────────────┘
+
+   #  failure         detail                                                                                                                                                                             
+                                                                                                                                                                                                         
+ 01.  AssertionError  Responde 422                                                                                                                                                                       
+                      expected response to have status code 422 but got 201                                                                                                                              
+                      at assertion:0 in test-script                                                                                                                                                      
+                      inside "6. Tomas / Registrar toma con cantidad 0"                                                                                                                                  
+                                                                                                                                                                                                         
+ 02.  AssertionError  Mensaje claro                                                                                                                                                                      
+                      the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string 
+                      at assertion:1 in test-script                                                                                                                                                      
+                      inside "6. Tomas / Registrar toma con cantidad 0"                                                                                                                                  
+                                                                                                                                                                                                         
+ 03.  AssertionError  Responde 422                                                                                                                                                                       
+                      expected response to have status code 422 but got 201                                                                                                                              
+                      at assertion:0 in test-script                                                                                                                                                      
+                      inside "7. Citas / Crear cita con fecha que no existe"                                                                                                                             
+                                                                                                                                                                                                         
+ 04.  AssertionError  Mensaje claro                                                                                                                                                                      
+                      the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string 
+                      at assertion:1 in test-script                                                                                                                                                      
+                      inside "7. Citas / Crear cita con fecha que no existe"                                                                                                                             
+                                                                                                                                                                                                         
+ 05.  AssertionError  Responde 422                                                                                                                                                                       
+                      expected response to have status code 422 but got 201                                                                                                                              
+                      at assertion:0 in test-script                                                                                                                                                      
+                      inside "7. Citas / Crear cita con hora invalida"                                                                                                                                   
+                                                                                                                                                                                                         
+ 06.  AssertionError  Mensaje claro                                                                                                                                                                      
+                      the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string 
+                      at assertion:1 in test-script                                                                                                                                                      
+                      inside "7. Citas / Crear cita con hora invalida"                                                                                                                                   
+                                                                                                                                                                                                         
+ 07.  AssertionError  Responde 201                                                                                                                                                                       
+                      expected response to have status code 201 but got 403                                                                                                                              
+                      at assertion:0 in test-script                                                                                                                                                      
+                      inside "7. Citas / Crear segunda cita"                                                                                                                                             
+                                                                                                                                                                                                         
+ 08.  AssertionError  Responde 201                                                                                                                                                                       
+                      expected response to have status code 201 but got 403                                                                                                                              
+                      at assertion:0 in test-script                                                                                                                                                      
+                      inside "7. Citas / Crear tercera cita"                                                                                                                                             
+                                                                                                                                                                                                         
+ 09.  AssertionError  Responde 422                                                                                                                                                                       
+                      expected response to have status code 422 but got 200                                                                                                                              
+                      at assertion:0 in test-script                                                                                                                                                      
+                      inside "8. Perfil / Guardar perfil con zona horaria invalida"                                                                                                                      
+                                                                                                                                                                                                         
+ 10.  AssertionError  Mensaje claro                                                                                                                                                                      
+                      the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string 
+                      at assertion:1 in test-script                                                                                                                                                      
+                      inside "8. Perfil / Guardar perfil con zona horaria invalida"                                                                                                                      

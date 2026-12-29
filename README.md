@@ -3,6 +3,19 @@
 > Proyecto derivado de [reory/Health-Tracker-App](https://github.com/reory/Health-Tracker-App)
 > (© Roy Peters, licencia MIT, ver `LICENSE`). La documentación original se conserva más abajo.
 
+## Versión publicada
+
+| Qué | Dónde |
+|---|---|
+| App web | https://sistema-medicamentos-1.onrender.com/ |
+| API | https://sistema-medicamentos-e6v1.onrender.com/ |
+| Documentación de la API (Swagger) | https://sistema-medicamentos-e6v1.onrender.com/docs |
+| Escritorio (.exe) y celular (.apk) | [Releases](https://github.com/johannavalenzuela-cun/sistema-medicamentos/releases) |
+
+**Cuenta de prueba:** usuario `usuario_test`, contraseña `usuario_test`. También se puede crear una cuenta nueva desde la app.
+
+Los servicios están en el plan gratuito de Render: si nadie los usa por un rato se apagan, y la primera vez pueden tardar cerca de un minuto en responder.
+
 ## Estructura
 
 ```
@@ -129,8 +142,9 @@ cd backend
 La documentación del proyecto está en la carpeta [`docs/`](docs/):
 
 - [`docs/uml/`](docs/uml/): diagramas UML en draw.io (arquitectura, casos de uso, clases, componentes, despliegue y secuencia).
-- [`docs/pruebas/`](docs/pruebas/): casos de prueba, colección de Postman y capturas.
-- [`docs/metricas/`](docs/metricas/): resultados de SonarQube, ruff y cobertura, y el registro de errores (Excel y CSV).
+- [`docs/pruebas/`](docs/pruebas/): resultados de pytest y cobertura, colección de Postman con sus reportes y casos de prueba funcionales.
+- [`docs/metricas/`](docs/metricas/): métricas antes y después con Radon, Ruff y pytest-cov.
+- [`docs/registro_revision_hallazgos.md`](docs/registro_revision_hallazgos.md): hallazgos de la auditoría de calidad.
 
 ---
 

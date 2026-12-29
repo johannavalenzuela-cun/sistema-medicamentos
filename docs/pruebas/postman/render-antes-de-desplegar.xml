@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Health Tracker API" tests="35" time="12.506">
+  <testsuite name="1. Sistema / API en linea" id="5169eaae-09dd-41d3-9ed7-23a0acde8c9f" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.277">
+    <testcase name="Responde 200" time="0.277" classname="1SistemaApiEnLinea"/>
+    <testcase name="Estado ok" time="0.277" classname="1SistemaApiEnLinea"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Registrar usuario nuevo" id="4a87fb95-0c1d-412b-b603-a26be9ae5f40" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="3.189">
+    <testcase name="Responde 201" time="3.189" classname="2AutenticacionRegistrarUsuarioNuevo"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Registrar usuario repetido" id="c12a7379-243c-4e38-ab79-00d1397369ea" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.193">
+    <testcase name="Responde 409" time="0.193" classname="2AutenticacionRegistrarUsuarioRepetido"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Registrar con clave corta" id="dda3d15e-510b-4143-9810-01f6c904a65e" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.177">
+    <testcase name="Responde 422" time="0.177" classname="2AutenticacionRegistrarConClaveCorta"/>
+    <testcase name="Mensaje claro" time="0.177" classname="2AutenticacionRegistrarConClaveCorta"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Login con clave incorrecta" id="99fe7781-f879-4bad-a829-0b08cf7ff96f" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="1.570">
+    <testcase name="Responde 401" time="1.570" classname="2AutenticacionLoginConClaveIncorrecta"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Login correcto" id="1c32cb6a-fc80-4d58-9a8e-f8536569a25a" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="1.514">
+    <testcase name="Responde 200" time="1.514" classname="2AutenticacionLoginCorrecto"/>
+    <testcase name="Entrega token" time="1.514" classname="2AutenticacionLoginCorrecto"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Ver mi usuario" id="3f3a45e9-7d02-4778-82fc-15d8d954223b" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.196">
+    <testcase name="Responde 200" time="0.196" classname="2AutenticacionVerMiUsuario"/>
+    <testcase name="Rol user" time="0.196" classname="2AutenticacionVerMiUsuario"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Pedir datos sin token" id="a9498316-c722-405d-9c95-f19c62df0aa2" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.182">
+    <testcase name="Responde 401" time="0.182" classname="2AutenticacionPedirDatosSinToken"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Crear medicamento" id="1d544184-af58-4f41-8521-f998b825a491" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.213">
+    <testcase name="Responde 201" time="0.213" classname="3MedicamentosCrearMedicamento"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Crear medicamento sin nombre" id="e7903404-1c5b-42ba-8059-61dcc87f8b79" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.188">
+    <testcase name="Responde 422" time="0.188" classname="3MedicamentosCrearMedicamentoSinNombre"/>
+    <testcase name="Mensaje claro" time="0.188" classname="3MedicamentosCrearMedicamentoSinNombre"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Listar medicamentos" id="361bde95-9a87-4345-afbb-4a6d0fb3b7e9" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.210">
+    <testcase name="Responde 200" time="0.210" classname="3MedicamentosListarMedicamentos"/>
+    <testcase name="Solo ve el suyo" time="0.210" classname="3MedicamentosListarMedicamentos"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Editar medicamento" id="37140088-baa7-4acb-8e6f-cea31b954c65" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.194">
+    <testcase name="Responde 200" time="0.194" classname="3MedicamentosEditarMedicamento"/>
+    <testcase name="Dosis actualizada" time="0.194" classname="3MedicamentosEditarMedicamento"/>
+  </testsuite>
+  <testsuite name="4. Horarios / Crear horario semanal lunes y jueves" id="10ac8a7b-e645-44c3-9aa7-cdfa713916fb" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.205">
+    <testcase name="Responde 201" time="0.205" classname="4HorariosCrearHorarioSemanalLunesYJueves"/>
+  </testsuite>
+  <testsuite name="4. Horarios / Crear horario sin horas" id="eba8972c-fade-49e4-af9f-649df5b0c2d8" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.195">
+    <testcase name="Responde 422" time="0.195" classname="4HorariosCrearHorarioSinHoras"/>
+  </testsuite>
+  <testsuite name="4. Horarios / Ver horarios del medicamento" id="f5754853-5c2d-4744-91ab-a588ca44f86d" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.172">
+    <testcase name="Responde 200" time="0.172" classname="4HorariosVerHorariosDelMedicamento"/>
+    <testcase name="Un horario" time="0.172" classname="4HorariosVerHorariosDelMedicamento"/>
+  </testsuite>
+  <testsuite name="5. Recordatorios / Crear recordatorio" id="daf00f1f-be95-4218-84b8-1b86d49b3a7d" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.214">
+    <testcase name="Responde 201" time="0.214" classname="5RecordatoriosCrearRecordatorio"/>
+  </testsuite>
+  <testsuite name="5. Recordatorios / Ver proximas dosis" id="7d6026be-8a53-42bc-863d-05e650d13fca" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.259">
+    <testcase name="Responde 200" time="0.259" classname="5RecordatoriosVerProximasDosis"/>
+  </testsuite>
+  <testsuite name="6. Tomas / Registrar toma" id="15281d90-f05e-43d2-8bda-f7aad4bd5d88" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.208">
+    <testcase name="Responde 201" time="0.208" classname="6TomasRegistrarToma"/>
+  </testsuite>
+  <testsuite name="6. Tomas / Registrar toma con cantidad 0" id="798b40dc-d6ac-43a1-aef3-0c15ac0b7877" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="2" errors="0" time="0.208">
+    <testcase name="Responde 422" time="0.208" classname="6TomasRegistrarTomaConCantidad0">
+      <failure type="AssertionFailure" message="expected response to have status code 422 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 6. Tomas / Registrar toma con cantidad 0.]]>
+        <![CDATA[Test description: Responde 422.]]>
+        <![CDATA[Error message: expected response to have status code 422 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 422 but got 201
+   at Object.eval sandbox-script.js:1:19).]]>
+      </failure>
+    </testcase>
+    <testcase name="Mensaje claro" time="0.208" classname="6TomasRegistrarTomaConCantidad0">
+      <failure type="AssertionFailure" message="the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 6. Tomas / Registrar toma con cantidad 0.]]>
+        <![CDATA[Test description: Mensaje claro.]]>
+        <![CDATA[Error message: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string.]]>
+        <![CDATA[Stacktrace: AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+   at Object.eval sandbox-script.js:2:19).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="7. Citas / Crear cita" id="4b5c257e-9362-4c3f-a969-53aaf99b2f3b" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.181">
+    <testcase name="Responde 201" time="0.181" classname="7CitasCrearCita"/>
+  </testsuite>
+  <testsuite name="7. Citas / Crear cita con fecha que no existe" id="a9f2add8-796d-4531-b270-e96ebabae35b" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="2" errors="0" time="0.196">
+    <testcase name="Responde 422" time="0.196" classname="7CitasCrearCitaConFechaQueNoExiste">
+      <failure type="AssertionFailure" message="expected response to have status code 422 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 7. Citas / Crear cita con fecha que no existe.]]>
+        <![CDATA[Test description: Responde 422.]]>
+        <![CDATA[Error message: expected response to have status code 422 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 422 but got 201
+   at Object.eval sandbox-script.js:1:21).]]>
+      </failure>
+    </testcase>
+    <testcase name="Mensaje claro" time="0.196" classname="7CitasCrearCitaConFechaQueNoExiste">
+      <failure type="AssertionFailure" message="the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 7. Citas / Crear cita con fecha que no existe.]]>
+        <![CDATA[Test description: Mensaje claro.]]>
+        <![CDATA[Error message: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string.]]>
+        <![CDATA[Stacktrace: AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+   at Object.eval sandbox-script.js:2:21).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="7. Citas / Crear cita con hora invalida" id="b626fd36-d28d-4568-b2e1-044c03f3d2f9" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="2" errors="0" time="0.174">
+    <testcase name="Responde 422" time="0.174" classname="7CitasCrearCitaConHoraInvalida">
+      <failure type="AssertionFailure" message="expected response to have status code 422 but got 201">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 7. Citas / Crear cita con hora invalida.]]>
+        <![CDATA[Test description: Responde 422.]]>
+        <![CDATA[Error message: expected response to have status code 422 but got 201.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 422 but got 201
+   at Object.eval sandbox-script.js:1:22).]]>
+      </failure>
+    </testcase>
+    <testcase name="Mensaje claro" time="0.174" classname="7CitasCrearCitaConHoraInvalida">
+      <failure type="AssertionFailure" message="the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 7. Citas / Crear cita con hora invalida.]]>
+        <![CDATA[Test description: Mensaje claro.]]>
+        <![CDATA[Error message: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string.]]>
+        <![CDATA[Stacktrace: AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+   at Object.eval sandbox-script.js:2:22).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="7. Citas / Crear segunda cita" id="26c355dc-420c-464d-bb65-505a89013faa" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="1" errors="0" time="0.176">
+    <testcase name="Responde 201" time="0.176" classname="7CitasCrearSegundaCita">
+      <failure type="AssertionFailure" message="expected response to have status code 201 but got 403">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 7. Citas / Crear segunda cita.]]>
+        <![CDATA[Test description: Responde 201.]]>
+        <![CDATA[Error message: expected response to have status code 201 but got 403.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 201 but got 403
+   at Object.eval sandbox-script.js:1:23).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="7. Citas / Crear tercera cita" id="86a7d703-dffe-41ab-a464-176958587656" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="1" errors="0" time="0.170">
+    <testcase name="Responde 201" time="0.170" classname="7CitasCrearTerceraCita">
+      <failure type="AssertionFailure" message="expected response to have status code 201 but got 403">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 7. Citas / Crear tercera cita.]]>
+        <![CDATA[Test description: Responde 201.]]>
+        <![CDATA[Error message: expected response to have status code 201 but got 403.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 201 but got 403
+   at Object.eval sandbox-script.js:1:24).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="7. Citas / Cuarta cita de usuario normal (limite)" id="beefc094-9f9c-4389-93bb-8bf475f75819" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.194">
+    <testcase name="Responde 403" time="0.194" classname="7CitasCuartaCitaDeUsuarioNormalLimite"/>
+  </testsuite>
+  <testsuite name="8. Perfil / Guardar perfil" id="89e1d447-a1bb-4fbc-ba98-e39b4fde1776" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.215">
+    <testcase name="Responde 200" time="0.215" classname="8PerfilGuardarPerfil"/>
+  </testsuite>
+  <testsuite name="8. Perfil / Guardar perfil con zona horaria invalida" id="cbce1066-195b-491e-9231-04a15f4779cc" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="2" errors="0" time="0.184">
+    <testcase name="Responde 422" time="0.184" classname="8PerfilGuardarPerfilConZonaHorariaInvalida">
+      <failure type="AssertionFailure" message="expected response to have status code 422 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 8. Perfil / Guardar perfil con zona horaria invalida.]]>
+        <![CDATA[Test description: Responde 422.]]>
+        <![CDATA[Error message: expected response to have status code 422 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 422 but got 200
+   at Object.eval sandbox-script.js:1:27).]]>
+      </failure>
+    </testcase>
+    <testcase name="Mensaje claro" time="0.184" classname="8PerfilGuardarPerfilConZonaHorariaInvalida">
+      <failure type="AssertionFailure" message="the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: ae9336ae-4671-49b2-8134-03f9c17f9565.]]>
+        <![CDATA[Collection name: Health Tracker API.]]>
+        <![CDATA[Request name: 8. Perfil / Guardar perfil con zona horaria invalida.]]>
+        <![CDATA[Test description: Mensaje claro.]]>
+        <![CDATA[Error message: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string.]]>
+        <![CDATA[Stacktrace: AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+   at Object.eval sandbox-script.js:2:27).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="8. Perfil / Ver perfil" id="b147d45f-a7e8-4cbf-a820-4b71090bb669" timestamp="2026-12-28T23:43:54.307Z" tests="2" failures="0" errors="0" time="0.164">
+    <testcase name="Responde 200" time="0.164" classname="8PerfilVerPerfil"/>
+    <testcase name="Nombre guardado" time="0.164" classname="8PerfilVerPerfil"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar toma" id="c7261bdf-d4d9-4079-bf1f-9765303baf28" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.194">
+    <testcase name="Responde 204" time="0.194" classname="9LimpiezaBorrarToma"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar recordatorio" id="8f728b9a-f906-4a67-a811-08b4f85324ea" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.197">
+    <testcase name="Responde 204" time="0.197" classname="9LimpiezaBorrarRecordatorio"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar horarios" id="bb23fc86-f09e-41fb-b0bc-9a128cd00dc6" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.198">
+    <testcase name="Responde 204" time="0.198" classname="9LimpiezaBorrarHorarios"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar medicamento" id="d5cd1e85-bbb2-4b98-b6c9-aa970d6bdc54" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.168">
+    <testcase name="Responde 204" time="0.168" classname="9LimpiezaBorrarMedicamento"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar cita 1" id="9c6ba67d-5bac-4cdd-9939-a14973de9253" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.167">
+    <testcase name="Responde 204" time="0.167" classname="9LimpiezaBorrarCita1"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar cita 2" id="a82188f5-2ff6-468b-ae6a-002b6b4fd646" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.167">
+    <testcase name="Responde 204" time="0.167" classname="9LimpiezaBorrarCita2"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar cita 3" id="27f77040-7f6e-4834-a277-1c896d3df967" timestamp="2026-12-28T23:43:54.307Z" tests="1" failures="0" errors="0" time="0.197">
+    <testcase name="Responde 204" time="0.197" classname="9LimpiezaBorrarCita3"/>
+  </testsuite>
+</testsuites>

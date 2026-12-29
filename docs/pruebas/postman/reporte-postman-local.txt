@@ -1,0 +1,185 @@
+newman
+
+Health Tracker API
+
+□ 1. Sistema
+└ API en linea
+  GET http://127.0.0.1:8001/health [200 OK, 154B, 37ms]
+  √  Responde 200
+  √  Estado ok
+
+□ 2. Autenticacion
+└ Registrar usuario nuevo
+  POST http://127.0.0.1:8001/auth/register [201 Created, 404B, 185ms]
+  √  Responde 201
+
+└ Registrar usuario repetido
+  POST http://127.0.0.1:8001/auth/register [409 Conflict, 196B, 18ms]
+  √  Responde 409
+
+└ Registrar con clave corta
+  POST http://127.0.0.1:8001/auth/register [422 Unprocessable Entity, 218B, 7ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Login con clave incorrecta
+  POST http://127.0.0.1:8001/auth/login [401 Unauthorized, 196B, 84ms]
+  √  Responde 401
+
+└ Login correcto
+  POST http://127.0.0.1:8001/auth/login [200 OK, 399B, 89ms]
+  √  Responde 200
+  √  Entrega token
+
+└ Ver mi usuario
+  GET http://127.0.0.1:8001/auth/me [200 OK, 228B, 19ms]
+  √  Responde 200
+  √  Rol user
+
+└ Pedir datos sin token
+  GET http://127.0.0.1:8001/medications [401 Unauthorized, 242B, 23ms]
+  √  Responde 401
+
+□ 3. Medicamentos
+└ Crear medicamento
+  POST http://127.0.0.1:8001/medications [201 Created, 389B, 24ms]
+  √  Responde 201
+
+└ Crear medicamento sin nombre
+  POST http://127.0.0.1:8001/medications [422 Unprocessable Entity, 218B, 9ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Listar medicamentos
+  GET http://127.0.0.1:8001/medications [200 OK, 396B, 23ms]
+  √  Responde 200
+  √  Solo ve el suyo
+
+└ Editar medicamento
+  PUT http://127.0.0.1:8001/medications/c619be6d-2354-48ad-a4e0-c1f4649b2b74 [200 OK, 404B, 19ms]
+  √  Responde 200
+  √  Dosis actualizada
+
+□ 4. Horarios
+└ Crear horario semanal lunes y jueves
+  POST http://127.0.0.1:8001/schedules [201 Created, 417B, 31ms]
+  √  Responde 201
+
+└ Crear horario sin horas
+  POST http://127.0.0.1:8001/schedules [422 Unprocessable Entity, 351B, 15ms]
+  √  Responde 422
+
+└ Ver horarios del medicamento
+  GET http://127.0.0.1:8001/medications/c619be6d-2354-48ad-a4e0-c1f4649b2b74/schedules [200 OK, 420B, 16ms]
+  √  Responde 200
+  √  Un horario
+
+□ 5. Recordatorios
+└ Crear recordatorio
+  POST http://127.0.0.1:8001/reminders [201 Created, 343B, 86ms]
+  √  Responde 201
+
+└ Ver proximas dosis
+  GET http://127.0.0.1:8001/reminders/upcoming [200 OK, 1.04kB, 36ms]
+  √  Responde 200
+
+□ 6. Tomas
+└ Registrar toma
+  POST http://127.0.0.1:8001/intake-logs [201 Created, 385B, 25ms]
+  √  Responde 201
+
+└ Registrar toma con cantidad 0
+  POST http://127.0.0.1:8001/intake-logs [422 Unprocessable Entity, 210B, 9ms]
+  √  Responde 422
+  √  Mensaje claro
+
+□ 7. Citas
+└ Crear cita
+  POST http://127.0.0.1:8001/appointments [201 Created, 273B, 50ms]
+  √  Responde 201
+
+└ Crear cita con fecha que no existe
+  POST http://127.0.0.1:8001/appointments [422 Unprocessable Entity, 243B, 16ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Crear cita con hora invalida
+  POST http://127.0.0.1:8001/appointments [422 Unprocessable Entity, 232B, 8ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Crear segunda cita
+  POST http://127.0.0.1:8001/appointments [201 Created, 274B, 24ms]
+  √  Responde 201
+
+└ Crear tercera cita
+  POST http://127.0.0.1:8001/appointments [201 Created, 274B, 11ms]
+  √  Responde 201
+
+└ Cuarta cita de usuario normal (limite)
+  POST http://127.0.0.1:8001/appointments [403 Forbidden, 295B, 8ms]
+  √  Responde 403
+
+□ 8. Perfil
+└ Guardar perfil
+  PUT http://127.0.0.1:8001/profile [200 OK, 406B, 39ms]
+  √  Responde 200
+
+└ Guardar perfil con zona horaria invalida
+  PUT http://127.0.0.1:8001/profile [422 Unprocessable Entity, 237B, 19ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Ver perfil
+  GET http://127.0.0.1:8001/profile [200 OK, 416B, 9ms]
+  √  Responde 200
+  √  Nombre guardado
+
+□ 9. Limpieza
+└ Borrar toma
+  DELETE http://127.0.0.1:8001/intake-logs/15dbfdbd-0d58-4389-af8f-8979027d54e1 [204 No Content, 127B, 11ms]
+  √  Responde 204
+
+└ Borrar recordatorio
+  DELETE http://127.0.0.1:8001/reminders/325321c3-43d0-4275-a39a-5dd0e10cabdb [204 No Content, 127B, 12ms]
+  √  Responde 204
+
+└ Borrar horarios
+  DELETE http://127.0.0.1:8001/medications/c619be6d-2354-48ad-a4e0-c1f4649b2b74/schedules [204 No Content, 127B, 14ms]
+  √  Responde 204
+
+└ Borrar medicamento
+  DELETE http://127.0.0.1:8001/medications/c619be6d-2354-48ad-a4e0-c1f4649b2b74 [204 No Content, 127B, 9ms]
+  √  Responde 204
+
+└ Borrar cita 1
+  DELETE http://127.0.0.1:8001/appointments/5876a2a9-95e7-4360-8dad-ec95cfdc8067 [204 No Content, 127B, 19ms]
+  √  Responde 204
+
+└ Borrar cita 2
+  DELETE http://127.0.0.1:8001/appointments/b3fd908b-d2fb-44c2-a1c7-fc0177643a5f [204 No Content, 127B, 19ms]
+  √  Responde 204
+
+└ Borrar cita 3
+  DELETE http://127.0.0.1:8001/appointments/c2fe28fa-1175-4208-ae98-c094d3a61ace [204 No Content, 127B, 12ms]
+  √  Responde 204
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                35 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                35 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                48 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 3.8s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 5.12kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 29ms [min: 7ms, max: 185ms, s.d.: 34ms] │
+└────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,197 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- .\backend\.venv\Scripts\python.exe
+rootdir: .\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 109 items
+
+tests/test_api.py::test_health PASSED                                    [  0%]
+tests/test_api.py::test_medication_crud PASSED                           [  1%]
+tests/test_api.py::test_medication_validation_error_returns_422 PASSED   [  2%]
+tests/test_api.py::test_schedule_belongs_to_medication_and_cascades PASSED [  3%]
+tests/test_api.py::test_schedule_requires_existing_medication PASSED     [  4%]
+tests/test_api.py::test_appointment_crud PASSED                          [  5%]
+tests/test_api.py::test_intake_log_filter_by_medication PASSED           [  6%]
+tests/test_api.py::test_profile_is_single_record_per_user PASSED         [  7%]
+tests/test_api.py::test_reminder_crud_and_due_endpoint PASSED            [  8%]
+tests/test_auth.py::test_hash_is_not_the_password_and_verifies PASSED    [  9%]
+tests/test_auth.py::test_same_password_gives_different_hashes PASSED     [ 10%]
+tests/test_auth.py::test_verify_rejects_a_value_that_is_not_a_hash PASSED [ 11%]
+tests/test_auth.py::test_token_round_trip_and_tampering PASSED           [ 11%]
+tests/test_auth.py::test_expired_token_is_rejected PASSED                [ 12%]
+tests/test_auth.py::test_answer_ignores_case_and_extra_spaces PASSED     [ 13%]
+tests/test_auth.py::test_register_returns_token_and_stores_only_hashes PASSED [ 14%]
+tests/test_auth.py::test_register_rejects_duplicate_username PASSED      [ 15%]
+tests/test_auth.py::test_register_validation_errors_return_422[overrides0] PASSED [ 16%]
+tests/test_auth.py::test_register_validation_errors_return_422[overrides1] PASSED [ 17%]
+tests/test_auth.py::test_register_validation_errors_return_422[overrides2] PASSED [ 18%]
+tests/test_auth.py::test_register_validation_errors_return_422[overrides3] PASSED [ 19%]
+tests/test_auth.py::test_register_validation_errors_return_422[overrides4] PASSED [ 20%]
+tests/test_auth.py::test_login_ok_and_me PASSED                          [ 21%]
+tests/test_auth.py::test_login_wrong_password_and_unknown_user_look_the_same PASSED [ 22%]
+tests/test_auth.py::test_account_locks_after_too_many_failures PASSED    [ 22%]
+tests/test_auth.py::test_successful_login_resets_the_failure_count PASSED [ 23%]
+tests/test_auth.py::test_security_question_endpoint PASSED               [ 24%]
+tests/test_auth.py::test_reset_password_with_correct_answer PASSED       [ 25%]
+tests/test_auth.py::test_reset_password_with_wrong_answer_keeps_the_password PASSED [ 26%]
+tests/test_auth.py::test_reset_password_rejects_short_new_password PASSED [ 27%]
+tests/test_auth.py::test_wrong_answers_also_lock_the_account PASSED      [ 28%]
+tests/test_auth.py::test_protected_routes_require_a_session[/medications] PASSED [ 29%]
+tests/test_auth.py::test_protected_routes_require_a_session[/schedules] PASSED [ 30%]
+tests/test_auth.py::test_protected_routes_require_a_session[/appointments] PASSED [ 31%]
+tests/test_auth.py::test_protected_routes_require_a_session[/reminders] PASSED [ 32%]
+tests/test_auth.py::test_protected_routes_require_a_session[/reminders/due] PASSED [ 33%]
+tests/test_auth.py::test_protected_routes_require_a_session[/intake-logs] PASSED [ 33%]
+tests/test_auth.py::test_protected_routes_require_a_session[/profile] PASSED [ 34%]
+tests/test_auth.py::test_protected_routes_require_a_session[/auth/me] PASSED [ 35%]
+tests/test_auth.py::test_health_stays_public PASSED                      [ 36%]
+tests/test_auth.py::test_each_user_only_sees_their_own_data PASSED       [ 37%]
+tests/test_base_model.py::test_base_model_generates_unique_id PASSED     [ 38%]
+tests/test_base_model.py::test_base_model_has_valid_timestamps PASSED    [ 39%]
+tests/test_base_model.py::test_to_dict_serializes_datetimes_to_iso PASSED [ 40%]
+tests/test_base_model.py::test_from_dict_restores_datetime_objects PASSED [ 41%]
+tests/test_base_model.py::test_mark_updated_changes_timestamp PASSED     [ 42%]
+tests/test_config.py::test_secret_key_is_required PASSED                 [ 43%]
+tests/test_config.py::test_short_secret_key_is_rejected PASSED           [ 44%]
+tests/test_dosage.py::test_dosage_str_without_form PASSED                [ 44%]
+tests/test_dosage.py::test_dosage_str_with_form PASSED                   [ 45%]
+tests/test_dosage.py::test_from_string_without_form PASSED               [ 46%]
+tests/test_dosage.py::test_from_string_with_form PASSED                  [ 47%]
+tests/test_dosage.py::test_from_string_empty_returns_none PASSED         [ 48%]
+tests/test_dosage.py::test_round_trip_serialisation PASSED               [ 49%]
+tests/test_medication.py::test_medication_inherits_base_model PASSED     [ 50%]
+tests/test_medication.py::test_medication_defaults PASSED                [ 51%]
+tests/test_medication.py::test_medication_schedule_is_independent_list PASSED [ 52%]
+tests/test_medication.py::test_medication_accepts_schedule_objects PASSED [ 53%]
+tests/test_medication.py::test_medication_can_be_archived PASSED         [ 54%]
+tests/test_medication.py::test_medication_notes_field PASSED             [ 55%]
+tests/test_reminder.py::test_generate_events_creates_reminder_event PASSED [ 55%]
+tests/test_reminder.py::test_disabled_reminder_is_skipped PASSED         [ 56%]
+tests/test_reminder.py::test_taken_dose_is_marked_taken PASSED           [ 57%]
+tests/test_reminder.py::test_get_overdue_returns_only_overdue PASSED     [ 58%]
+tests/test_reminder.py::test_get_next_for_medication_returns_earliest PASSED [ 59%]
+tests/test_schedule.py::test_schedule_generates_unique_id PASSED         [ 60%]
+tests/test_schedule.py::test_schedule_defaults PASSED                    [ 61%]
+tests/test_schedule.py::test_schedule_times_are_independent_lists PASSED [ 62%]
+tests/test_schedule.py::test_schedule_days_of_week_are_independent_lists PASSED [ 63%]
+tests/test_schedule.py::test_schedule_accepts_times_and_days PASSED      [ 64%]
+tests/test_schedule.py::test_schedule_start_and_end_dates PASSED         [ 65%]
+tests/test_schedule.py::test_schedule_created_at_timestamp PASSED        [ 66%]
+tests/test_schedule_engine.py::test_generate_dose_events_basic PASSED    [ 66%]
+tests/test_schedule_engine.py::test_generate_dose_events_no_end_date PASSED [ 67%]
+tests/test_schedule_engine.py::test_get_next_dose_returns_future_dose PASSED [ 68%]
+tests/test_schedule_engine.py::test_get_next_dose_returns_none_if_no_future PASSED [ 69%]
+tests/test_schedule_engine.py::test_get_today_schedule_returns_sorted_results PASSED [ 70%]
+tests/test_schedule_engine.py::test_get_overdue_doses_returns_past_only PASSED [ 71%]
+tests/test_schedule_engine.py::test_weekly_schedule_only_uses_chosen_days PASSED [ 72%]
+tests/test_schedule_engine.py::test_daily_schedule_ignores_chosen_days PASSED [ 73%]
+tests/test_validations.py::test_valid_appointment_passes PASSED          [ 74%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes0] PASSED [ 75%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes1] PASSED [ 76%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes2] PASSED [ 77%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes3] PASSED [ 77%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes4] PASSED [ 78%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes5] PASSED [ 79%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes6] PASSED [ 80%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes7] PASSED [ 81%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes8] PASSED [ 82%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes9] PASSED [ 83%]
+tests/test_validations.py::test_invalid_appointment_is_rejected[changes10] PASSED [ 84%]
+tests/test_validations.py::test_empty_profile_passes PASSED              [ 85%]
+tests/test_validations.py::test_full_profile_passes PASSED               [ 86%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes0] PASSED [ 87%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes1] PASSED [ 88%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes2] PASSED [ 88%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes3] PASSED [ 89%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes4] PASSED [ 90%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes5] PASSED [ 91%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes6] PASSED [ 92%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes7] PASSED [ 93%]
+tests/test_validations.py::test_invalid_profile_is_rejected[changes8] PASSED [ 94%]
+tests/test_validations.py::test_medication_description_too_long_is_rejected PASSED [ 95%]
+tests/test_validations.py::test_intake_amount_must_be_positive[0] PASSED [ 96%]
+tests/test_validations.py::test_intake_amount_must_be_positive[-1] PASSED [ 97%]
+tests/test_validations.py::test_api_rejects_invalid_appointment PASSED   [ 98%]
+tests/test_validations.py::test_api_rejects_invalid_appointment_update PASSED [ 99%]
+tests/test_validations.py::test_api_rejects_invalid_profile PASSED       [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  .\backend\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  .\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: .\docs\pruebas\automaticas\backend-junit.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                                   Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------
+api\__init__.py                            0      0   100%
+api\dependencies.py                       51      0   100%
+api\routes\__init__.py                     0      0   100%
+api\routes\appointments.py                28      1    96%   22
+api\routes\auth.py                        29      0   100%
+api\routes\intake_logs.py                 26      4    85%   30, 35-36, 41
+api\routes\medications.py                 28      1    96%   46
+api\routes\profile.py                     15      0   100%
+api\routes\reminders.py                   30      6    80%   19, 24, 39, 44-45, 50
+api\routes\schedules.py                   22      3    86%   27-29
+api\schemas.py                           122      0   100%
+config.py                                 12      0   100%
+data\__init__.py                           0      0   100%
+data\appointment_repository.py            53      2    96%   55, 93
+data\database.py                          16      5    69%   25, 31-35
+data\errors.py                             2      0   100%
+data\intake_log_repository.py             57     20    65%   58-60, 67-78, 83-89, 94, 116-119
+data\medication_repository.py             69     12    83%   68-69, 71-73, 102-105, 115-117
+data\ownership.py                         10      0   100%
+data\reminder_repository.py               62     25    60%   57-59, 66-82, 87-93, 98, 116-119, 127-130
+data\schedule_repository.py               72     21    71%   56-58, 86-103, 119-126, 138
+data\tables.py                            76      0   100%
+data\user_profile_repository.py           33      0   100%
+data\user_repository.py                   22      3    86%   26-28
+main.py                                   50      4    92%   49-50, 71, 104
+models\__init__.py                         0      0   100%
+models\appointment.py                      9      0   100%
+models\base.py                            23      0   100%
+models\dosage.py                          20      0   100%
+models\intake_log.py                      12      0   100%
+models\medication.py                      12      0   100%
+models\reminder.py                         9      0   100%
+models\reminder_event.py                  12      1    92%   27
+models\schedule.py                        14      0   100%
+models\user_profile.py                    10      0   100%
+services\__init__.py                       0      0   100%
+services\auth_service.py                  77      1    99%   97
+services\reminders.py                     52      2    96%   50, 58
+services\schedule_engine.py               63      2    97%   79, 100
+services\schedule_service.py              32     32     0%   1-73
+services\security.py                      24      0   100%
+tests\__init__.py                          0      0   100%
+tests\conftest.py                         46      2    96%   45-46
+tests\test_api.py                         65      0   100%
+tests\test_auth.py                       146      0   100%
+tests\test_base_model.py                  40      0   100%
+tests\test_config.py                      10      0   100%
+tests\test_dosage.py                      30      0   100%
+tests\test_medication.py                  36      0   100%
+tests\test_reminder.py                   143     29    80%   40-41, 45, 53, 57, 61, 74, 80, 83, 90, 93, 96, 106, 109, 112, 115, 118-123, 129, 139, 142, 145, 148, 151-156
+tests\test_schedule.py                    42      0   100%
+tests\test_schedule_engine.py            116     19    84%   16, 23-27, 30, 33, 43, 46-51, 54, 61, 64, 67, 124, 210, 213
+tests\test_validations.py                 51      0   100%
+validators\__init__.py                     0      0   100%
+validators\appointment_validator.py       40      0   100%
+validators\intake_log_validator.py        54     15    72%   43, 57-62, 70, 74, 78, 88, 100, 104, 112, 116, 122, 128
+validators\medication_validator.py        44      8    82%   43, 51, 55, 70, 74, 82, 90, 94
+validators\reminder_validator.py          29      6    79%   32, 41, 49, 56, 59, 62
+validators\schedule_validator.py          42     12    71%   37, 43, 48, 55, 59, 62, 71, 83-88
+validators\user_profile_validator.py      46      0   100%
+--------------------------------------------------------------------
+TOTAL                                   2234    236    89%
+====================== 109 passed, 2 warnings in 11.66s =======================
