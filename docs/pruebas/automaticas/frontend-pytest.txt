@@ -1,0 +1,87 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0 -- .\frontend\.venv\Scripts\python.exe
+rootdir: .\frontend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 19 items
+
+tests/test_api_client.py::test_get_medication_builds_dataclasses PASSED  [  5%]
+tests/test_api_client.py::test_add_schedule_sends_expected_json PASSED   [ 10%]
+tests/test_api_client.py::test_http_errors_are_translated PASSED         [ 15%]
+tests/test_api_client.py::test_missing_appointment_returns_none PASSED   [ 21%]
+tests/test_api_client.py::test_is_online_false_when_api_unreachable PASSED [ 26%]
+tests/test_auth_client.py::test_login_stores_token_and_sends_it_in_next_requests PASSED [ 31%]
+tests/test_auth_client.py::test_register_sends_question_and_answer_and_starts_session PASSED [ 36%]
+tests/test_auth_client.py::test_wrong_credentials_raise_with_the_api_message PASSED [ 42%]
+tests/test_auth_client.py::test_logout_stops_sending_the_token PASSED    [ 47%]
+tests/test_auth_client.py::test_expired_session_clears_token_and_notifies_once PASSED [ 52%]
+tests/test_auth_client.py::test_recovery_calls PASSED                    [ 57%]
+tests/test_auth_client.py::test_locked_account_shows_the_api_message PASSED [ 63%]
+tests/test_login_view.py::test_login_calls_the_api_and_enters PASSED     [ 68%]
+tests/test_login_view.py::test_login_requires_both_fields PASSED         [ 73%]
+tests/test_login_view.py::test_login_shows_the_api_error_and_does_not_enter PASSED [ 78%]
+tests/test_login_view.py::test_password_fields_hide_the_text PASSED      [ 84%]
+tests/test_login_view.py::test_register_flow PASSED                      [ 89%]
+tests/test_login_view.py::test_register_checks_passwords_before_calling_the_api PASSED [ 94%]
+tests/test_login_view.py::test_recover_password_flow_returns_to_login PASSED [100%]
+
+- generated xml file: .\docs\pruebas\automaticas\frontend-junit.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.10-final-0 _______________
+
+Name                               Stmts   Miss  Cover   Missing
+----------------------------------------------------------------
+api_client\__init__.py                 0      0   100%
+api_client\client.py                 198     46    77%   34-35, 156, 165-168, 171, 183, 186, 189-190, 193-196, 199, 202, 210-211, 214, 221, 224-227, 230, 238-239, 242, 245, 248-249, 252-255, 258, 262, 270-271, 274, 277, 280-281, 284-285, 288, 296-299, 302-303
+api_client\serializers.py             37     10    73%   16, 49, 60, 64, 75, 87, 124, 134, 143, 153
+main.py                               99     99     0%   1-160
+models\__init__.py                     0      0   100%
+models\appointment.py                  9      0   100%
+models\base.py                        23     11    52%   21-28, 35-43, 54
+models\dosage.py                      20     20     0%   1-46
+models\intake_log.py                  12      0   100%
+models\medication.py                  12      0   100%
+models\reminder.py                     9      0   100%
+models\reminder_event.py              12      1    92%   27
+models\schedule.py                    14      0   100%
+models\user_profile.py                10      0   100%
+screens\__init__.py                    0      0   100%
+screens\add_appointment_view.py       18     18     0%   1-26
+screens\add_medication_view.py        18     18     0%   1-30
+screens\add_schedule_view.py          22     22     0%   1-30
+screens\analytics_view.py             61     61     0%   1-93
+screens\appointment_form.py           21     21     0%   3-45
+screens\appointments_view.py          39     39     0%   1-66
+screens\dashboard_view.py             24     24     0%   1-99
+screens\edit_appointment_view.py      26     26     0%   1-44
+screens\edit_medication_view.py       34     34     0%   1-69
+screens\edit_schedule_view.py         32     32     0%   1-42
+screens\intake_card.py                31     31     0%   3-58
+screens\login_view.py                 97      6    94%   100, 106, 140, 162, 164, 166
+screens\medication_form.py            19     19     0%   3-53
+screens\medications_view.py           21     21     0%   1-62
+screens\offline_view.py                7      7     0%   1-12
+screens\reminder_card.py              32     32     0%   3-65
+screens\schedule_form.py              32     32     0%   3-70
+screens\settings_view.py              17     17     0%   1-44
+screens\user_profile_view.py          44     44     0%   1-144
+services\__init__.py                   0      0   100%
+services\notification_service.py      23     23     0%   2-60
+services\scheduler_service.py         27     27     0%   2-57
+test.py                               24     24     0%   4-73
+tests\__init__.py                      0      0   100%
+tests\test_api_client.py              42      0   100%
+tests\test_auth_client.py             80      0   100%
+tests\test_login_view.py             124      1    99%   82
+ui\__init__.py                         0      0   100%
+ui\components.py                     111     52    53%   47, 52, 73-74, 85-86, 101, 109-110, 126-136, 184, 188, 225-238, 245-252, 255-259, 262-278, 285-287, 290-295, 298-315
+ui\formatting.py                      36     36     0%   3-70
+ui\icons.py                            5      0   100%
+ui\layout.py                          81     81     0%   8-242
+ui\theme.py                           48      9    81%   107, 113, 133-135, 141-144
+ui_types\__init__.py                   0      0   100%
+ui_types\typed_page.py                31     31     0%   2-58
+----------------------------------------------------------------
+TOTAL                               1682    975    42%
+============================= 19 passed in 6.14s ==============================

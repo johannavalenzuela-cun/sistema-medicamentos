@@ -1,0 +1,94 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram id="p0" name="Arquitectura">
+    <mxGraphModel dx="1584" dy="934" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1180" pageHeight="940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1F2937;fontSize=18;fontStyle=1;" value="Arquitectura del sistema" vertex="1">
+          <mxGeometry height="30" width="1000" x="40" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1F2937;fontSize=12;fontColor=#6B7280;" value="Cómo se conectan las partes de Health Tracker" vertex="1">
+          <mxGeometry height="22" width="1000" x="40" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#E6F4F2;strokeColor=#0F766E;" value="&lt;b&gt;Computador&lt;/b&gt;&lt;br&gt;Programa para Windows (.exe)" vertex="1">
+          <mxGeometry height="60" width="320" x="70" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#E6F4F2;strokeColor=#0F766E;" value="&lt;b&gt;Navegador&lt;/b&gt;&lt;br&gt;Página web" vertex="1">
+          <mxGeometry height="60" width="320" x="430" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#E6F4F2;strokeColor=#0F766E;" value="&lt;b&gt;Celular&lt;/b&gt;&lt;br&gt;App para Android (.apk)" vertex="1">
+          <mxGeometry height="60" width="320" x="790" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontSize=13;container=1;collapsible=0;fillColor=#FFFFFF;fontColor=#1F2937;strokeColor=#0F766E;" value="Aplicación: frontend, hecha con Flet y Python" vertex="1">
+          <mxGeometry height="190" width="1100" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c7" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#E6F4F2;strokeColor=#0F766E;" value="&lt;b&gt;Pantallas&lt;/b&gt;&lt;br&gt;Inicio, medicamentos, horarios, citas, perfil, configuración e ingreso" vertex="1">
+          <mxGeometry height="120" width="250" x="20" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c7" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#E6F4F2;strokeColor=#0F766E;" value="&lt;b&gt;Diseño&lt;/b&gt;&lt;br&gt;Colores, íconos y menú que se adapta al tamaño de la pantalla" vertex="1">
+          <mxGeometry height="120" width="250" x="290" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c7" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#E6F4F2;strokeColor=#0F766E;" value="&lt;b&gt;Avisos&lt;/b&gt;&lt;br&gt;Revisa cada cierto tiempo si hay una dosis pendiente y avisa al usuario" vertex="1">
+          <mxGeometry height="120" width="250" x="560" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c7" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#E6F4F2;strokeColor=#0F766E;" value="&lt;b&gt;Conexión con el servidor&lt;/b&gt;&lt;br&gt;Envía y recibe los datos. Guarda la sesión (token)" vertex="1">
+          <mxGeometry height="120" width="250" x="830" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="c4" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;" target="c7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="c5" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;" target="c7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="c6" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;" target="c7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1F2937;fontSize=11;fontColor=#6B7280;" value="Las tres usan el mismo código" vertex="1">
+          <mxGeometry height="24" width="260" x="600" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="rounded=1;arcSize=2;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontStyle=1;fontSize=13;container=1;collapsible=0;fillColor=#FFFFFF;fontColor=#1F2937;strokeColor=#C2410C;" value="Servidor (backend, una API hecha con FastAPI)" vertex="1">
+          <mxGeometry height="220" width="1100" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c16" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#FDEEE6;strokeColor=#C2410C;" value="&lt;b&gt;Rutas&lt;/b&gt;&lt;br&gt;Las direcciones que recibe:&amp;nbsp;&lt;div&gt;ingreso, medicamentos, horarios, citas, recordatorios, tomas y perfil&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="196" x="20" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c16" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#FDEEE6;strokeColor=#C2410C;" value="&lt;b&gt;Control de sesión&lt;/b&gt;&lt;br&gt;Revisa el token y sabe qué&amp;nbsp;&lt;div&gt;usuario hace la petición&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="196" x="234" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c16" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#FDEEE6;strokeColor=#C2410C;" value="&lt;b&gt;Lógica&lt;/b&gt;&lt;br&gt;Registro e ingreso, contraseñas protegidas, cálculo de recordatorios" vertex="1">
+          <mxGeometry height="145" width="196" x="448" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c16" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#FDEEE6;strokeColor=#C2410C;" value="&lt;b&gt;Acceso a datos&lt;/b&gt;&lt;br&gt;Lee y guarda en la base. Cada usuario solo ve lo suyo" vertex="1">
+          <mxGeometry height="145" width="196" x="662" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c16" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=12;fontColor=#1F2937;fillColor=#FDEEE6;strokeColor=#C2410C;" value="&lt;b&gt;Validaciones&lt;/b&gt;&lt;br&gt;Revisa que los datos estén completos y sean correctos" vertex="1">
+          <mxGeometry height="145" width="196" x="876" y="45" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" source="c17" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;" target="c18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c18" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;" target="c19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" source="c19" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;" target="c20" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c20" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=open;endSize=10;dashed=1;" target="c21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="c11" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;edgeStyle=orthogonalEdgeStyle;" target="c16" value="Internet (HTTP)&lt;br&gt;datos en JSON + token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=12;fontSize=12;fillColor=#F3F4F6;strokeColor=#6B7280;fontColor=#1F2937;" value="&lt;b&gt;Base de datos&lt;/b&gt;&lt;br&gt;PostgreSQL (7 tablas)" vertex="1">
+          <mxGeometry height="100" width="240" x="600" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c20" style="html=1;rounded=0;jumpStyle=arc;jumpSize=8;fontSize=11;strokeColor=#374151;fontColor=#1F2937;endArrow=block;endFill=1;endSize=8;edgeStyle=orthogonalEdgeStyle;" target="c27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="shape=note;size=14;whiteSpace=wrap;html=1;align=left;spacingLeft=8;spacingRight=8;fontSize=11;fillColor=#FFF8E1;strokeColor=#B08900;fontColor=#1F2937;" value="Todo lo que se crea en una app (computador, web o celular) queda en la misma base de datos, por eso las tres ven la misma información." vertex="1">
+          <mxGeometry height="70" width="480" x="40" y="800" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
