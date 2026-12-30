@@ -142,7 +142,33 @@ cd backend
 ```bash
 (cd backend  && python -m uv run pytest)   # las pruebas de la API usan health_tracker_test
 (cd frontend && python -m uv run pytest)
+
+# Postman desde la consola (Newman)
+npx -p newman newman run docs/pruebas/postman/health-tracker.postman_collection.json -e docs/pruebas/postman/local.postman_environment.json
 ```
+
+En Postman: Import, elegir la colección y el entorno, y luego "Run collection".
+
+### Evidencias de pruebas
+
+Están en [`docs/pruebas/`](docs/pruebas/):
+
+| Carpeta o archivo | Qué contiene |
+|---|---|
+| `automaticas/` | Salida completa de pytest con la cobertura (`*-pytest.txt`) y el reporte en formato JUnit (`*-junit.xml`) del backend y del frontend |
+| `postman/` | Colección de Postman de la API, entornos local y Render, y los reportes de ejecución con Newman |
+| `funcionales/` | Casos de prueba funcionales por plataforma (`Casos-prueba-funcionales.docx`) y sus capturas |
+| `registro-de-defectos.xlsx` | Registro de los defectos encontrados, con su estado y el PR o issue que los corrigió |
+
+### Resultados
+
+- **Backend:** 109 pruebas, todas pasan, 89 % de cobertura.
+- **Frontend:** 19 pruebas, todas pasan, 42 % de cobertura.
+- **Postman (API local, código actual):** 35 peticiones y 48 validaciones, todas pasan (`reporte-postman-local.*`).
+- **Postman (API de Render, 28/12/2026, antes de desplegar):** 10 de 48 validaciones fallaron porque Render no tenía la última versión (aceptaba fechas, horas, zona horaria y cantidad 0 inválidas). Se registró como defecto de despliegue (`render-antes-de-desplegar.*`).
+- **Postman (API de Render, 28/12/2026, después de desplegar):** 35 peticiones y 48 validaciones, todas pasan. El defecto de despliegue quedó corregido (`reporte-postman-render.*`).
+- **Funcionales (29/12/2026):** 10 casos en web, escritorio y celular, todos cumplen.
+- **Defectos:** 19 registrados durante el desarrollo, 15 corregidos y 4 pendientes.
 
 ## Documentación
 
@@ -152,10 +178,9 @@ La documentación del proyecto está en la carpeta [`docs/`](docs/):
 - [`docs/Requisitos funcionales y no funcionales.docx`](<docs/Requisitos funcionales y no funcionales.docx>): requisitos del sistema y su estado.
 - [`docs/uml/`](docs/uml/): diagramas UML en draw.io (arquitectura, casos de uso, clases, componentes, despliegue y secuencia).
 - [`docs/bd/`](docs/bd/): modelo de la base de datos en PDF. También se puede ver en [dbdocs](https://dbdocs.io/julian-david-anturi-duque/health-tracker-db?view=table_structure).
-- [`docs/pruebas/`](docs/pruebas/): resultados de pytest y cobertura, colección de Postman con sus reportes, casos de prueba funcionales y registro de defectos.
+- [`docs/pruebas/`](docs/pruebas/): evidencias de pruebas y registro de defectos (ver [Pruebas](#pruebas)).
 - [`docs/metricas/`](docs/metricas/): métricas antes y después con Radon, Ruff y pytest-cov.
 - [`docs/gestión/`](docs/gestión/): hoja de tareas del equipo.
-- [`docs/registro_revision_hallazgos.md`](docs/registro_revision_hallazgos.md): hallazgos de la auditoría de calidad.
 
 Video de sustentación: [ver en Google Drive](https://drive.google.com/file/d/1Or_bZmr4krEz53DOUOAsLImOfe6PuSc7/view?usp=sharing).
 
