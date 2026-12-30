@@ -23,8 +23,7 @@ class ScheduleValidator:
         ScheduleValidator._validate_times(schedule)
         # Ensure start_date and end_date are valid and in logical order.
         ScheduleValidator._validate_dates(schedule)
-        # Confirms that the frequency field must have values which are allowed.
-        # (Daily, weekly, etc)
+        # Confirms that the frequency field must have values which are allowed. (Daily, weekly, etc)
         ScheduleValidator._validate_frequency(schedule)
         # If schedule is weekly, this ensures days_of_week is valid and non empty.
         ScheduleValidator._validate_days_of_week(schedule)

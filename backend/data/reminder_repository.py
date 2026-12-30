@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 # Import Data.
 from data.errors import DatabaseError, NotFoundError
+from data.ownership import owned_medication_ids, require_owned_medication
 from data.tables import ReminderRow
 
 # Import Models
@@ -32,13 +33,15 @@ class ReminderRepositoryProtocol(Protocol):
 class ReminderRepository(ReminderRepositoryProtocol):
     """PostgreSQL-backed repository for Reminder settings."""
 
-    def __init__(self, session: Session):
+    def __init__(self, session: Session, user_id: str):
         self.session = session
+        self.user_id = user_id
 
     def add(self, reminder: Reminder) -> Reminder:
         """Save a new reminder and return the stored version."""
 
         ReminderValidator.validate(reminder)
+        require_owned_medication(self.session, self.user_id, reminder.medication_id)
 
         try:
             self.session.add(
@@ -61,10 +64,9 @@ class ReminderRepository(ReminderRepositoryProtocol):
         """Overwrite the stored Reminder with the new state."""
 
         ReminderValidator.validate(reminder)
+        require_owned_medication(self.session, self.user_id, reminder.medication_id)
 
-        row = self.session.get(ReminderRow, reminder.id)
-        if row is None:
-            raise NotFoundError(f"Reminder with id {reminder.id} not found")
+        row = self._get_row(reminder.id)
 
         row.medication_id = reminder.medication_id
         row.schedule_id = reminder.scheduled_id
@@ -82,27 +84,29 @@ class ReminderRepository(ReminderRepositoryProtocol):
     def delete(self, reminder_id: str) -> None:
         """Delete a reminder from the database."""
 
-        self.session.execute(delete(ReminderRow).where(ReminderRow.id == reminder_id))
+        self.session.execute(
+            delete(ReminderRow).where(
+                ReminderRow.id == reminder_id,
+                ReminderRow.medication_id.in_(owned_medication_ids(self.user_id)),
+            )
+        )
         self.session.commit()
 
     def get_by_id(self, reminder_id: str) -> Reminder:
         """Fetch a reminder from the database."""
 
-        row = self.session.get(ReminderRow, reminder_id)
-        if row is None:
-            raise NotFoundError(f"Reminder with id {reminder_id} not found")
-        return self._to_model(row)
+        return self._to_model(self._get_row(reminder_id))
 
     def get_all(self) -> list[Reminder]:
         """Return a list of all reminders."""
 
-        return [self._to_model(r) for r in self.session.scalars(select(ReminderRow)).all()]
+        return [self._to_model(r) for r in self.session.scalars(self._owned()).all()]
 
     def get_by_schedule(self, schedule_id: str) -> list[Reminder]:
         """Return a list of reminders by schedule."""
 
         rows = self.session.scalars(
-            select(ReminderRow).where(ReminderRow.schedule_id == schedule_id)
+            self._owned().where(ReminderRow.schedule_id == schedule_id)
         ).all()
         return [self._to_model(r) for r in rows]
 
@@ -110,9 +114,20 @@ class ReminderRepository(ReminderRepositoryProtocol):
         """Return a list of reminders by medication."""
 
         rows = self.session.scalars(
-            select(ReminderRow).where(ReminderRow.medication_id == medication_id)
+            self._owned().where(ReminderRow.medication_id == medication_id)
         ).all()
         return [self._to_model(r) for r in rows]
+
+    def _owned(self):
+        return select(ReminderRow).where(
+            ReminderRow.medication_id.in_(owned_medication_ids(self.user_id))
+        )
+
+    def _get_row(self, reminder_id: str) -> ReminderRow:
+        row = self.session.scalars(self._owned().where(ReminderRow.id == reminder_id)).first()
+        if row is None:
+            raise NotFoundError(f"Reminder with id {reminder_id} not found")
+        return row
 
     @staticmethod
     def _to_model(row: ReminderRow) -> Reminder:

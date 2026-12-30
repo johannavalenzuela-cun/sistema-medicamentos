@@ -2,6 +2,8 @@ from typing import Any
 
 import flet as ft
 
+from api_client.client import ApiError
+
 # Import Models.
 from models.user_profile import UserProfile
 from screens.settings_view import app_settings_card
@@ -53,7 +55,11 @@ def user_profile_view(page: Any) -> ft.View:
             emergency_contact=emergency_contact_field.value,
             notes=notes_field.value,
         )
-        page.db.user_profile.save_profile(updated)
+        try:
+            page.db.user_profile.save_profile(updated)
+        except ApiError as error:
+            ui.notify(page, str(error), "danger")
+            return
         page.show_user_profile()
         ui.notify(page, "Perfil actualizado")
 
@@ -123,9 +129,17 @@ def user_profile_view(page: Any) -> ft.View:
     if layout_mode(page) == "mobile":
         sections += [ui.overline("Configuración de la app"), app_settings_card(page)]
 
-    sections.append(
-        ft.Row([ui.button("Restablecer perfil", reset_profile, kind="danger", icon_name="arrow-counterclockwise")])
-    )
+    sections += [
+        ui.overline("Cuenta"),
+        ui.muted(f"Sesión iniciada como {page.db.auth.username}", size=14),
+        ft.Row(
+            [
+                ui.button("Cerrar sesión", lambda e: page.logout(), kind="secondary", icon_name="box-arrow-right"),
+                ui.button("Restablecer perfil", reset_profile, kind="danger", icon_name="arrow-counterclockwise"),
+            ],
+            wrap=True,
+        ),
+    ]
 
     return app_view(
         page,

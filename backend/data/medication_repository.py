@@ -33,9 +33,10 @@ class MedicationRepositoryProtocol(Protocol):
 class MedicationRepository(MedicationRepositoryProtocol):
     """PostgreSQL-backed repository for Medication objects."""
 
-    def __init__(self, session: Session, schedule_repo: ScheduleRepository):
+    def __init__(self, session: Session, schedule_repo: ScheduleRepository, user_id: str):
         self.session = session
         self.schedule_repo = schedule_repo
+        self.user_id = user_id
 
     def add(self, medication: Medication) -> Medication:
         """Validate and insert a new medication (and its schedules)."""
@@ -52,6 +53,7 @@ class MedicationRepository(MedicationRepositoryProtocol):
             self.session.add(
                 MedicationRow(
                     id=medication.id,
+                    user_id=self.user_id,
                     name=medication.name,
                     description=medication.description,
                     dosage=medication.dosage,
@@ -76,26 +78,23 @@ class MedicationRepository(MedicationRepositoryProtocol):
         """Return all medications from the database."""
 
         rows = self.session.scalars(
-            select(MedicationRow).order_by(MedicationRow.created_at)
+            select(MedicationRow)
+            .where(MedicationRow.user_id == self.user_id)
+            .order_by(MedicationRow.created_at)
         ).all()
         return [self._to_model(row) for row in rows]
 
     def get_by_id(self, medication_id: str) -> Medication:
         """Return a single medication by ID, or raise NotFoundError if not found."""
 
-        row = self.session.get(MedicationRow, medication_id)
-        if row is None:
-            raise NotFoundError(f"medication with id {medication_id} not found")
-        return self._to_model(row)
+        return self._to_model(self._get_row(medication_id))
 
     def update(self, medication: Medication) -> Medication:
         """Validate and update an existing medication."""
 
         MedicationValidator.validate(medication)
 
-        row = self.session.get(MedicationRow, medication.id)
-        if row is None:
-            raise NotFoundError(f"medication with id {medication.id} not found")
+        row = self._get_row(medication.id)
 
         try:
             # Replace schedules only when new ones are sent (same rule as before).
@@ -122,10 +121,24 @@ class MedicationRepository(MedicationRepositoryProtocol):
     def delete(self, medication_id: str) -> None:
         """Delete a medication by ID (its schedules are removed by ON DELETE CASCADE)."""
 
-        self.session.execute(delete(MedicationRow).where(MedicationRow.id == medication_id))
+        self.session.execute(
+            delete(MedicationRow).where(
+                MedicationRow.id == medication_id, MedicationRow.user_id == self.user_id
+            )
+        )
         self.session.commit()
 
     # Internal helper methods.
+    def _get_row(self, medication_id: str) -> MedicationRow:
+        row = self.session.scalars(
+            select(MedicationRow).where(
+                MedicationRow.id == medication_id, MedicationRow.user_id == self.user_id
+            )
+        ).first()
+        if row is None:
+            raise NotFoundError(f"medication with id {medication_id} not found")
+        return row
+
     def _to_model(self, row: MedicationRow) -> Medication:
         """Convert a database row into a Medication dataclass."""
 

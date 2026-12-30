@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Health Tracker API" tests="35" time="12.659">
+  <testsuite name="1. Sistema / API en linea" id="8822eb1d-310a-409b-9c11-0648c0e71915" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.863">
+    <testcase name="Responde 200" time="0.863" classname="1SistemaApiEnLinea"/>
+    <testcase name="Estado ok" time="0.863" classname="1SistemaApiEnLinea"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Registrar usuario nuevo" id="794f32e3-e6b2-4f8a-9956-ac87cb2f3db0" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="2.967">
+    <testcase name="Responde 201" time="2.967" classname="2AutenticacionRegistrarUsuarioNuevo"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Registrar usuario repetido" id="3c2961c8-e6f2-498f-86d2-2d42544446d4" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.187">
+    <testcase name="Responde 409" time="0.187" classname="2AutenticacionRegistrarUsuarioRepetido"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Registrar con clave corta" id="279ed618-9daf-4db1-98fe-3e4b1fcb2d47" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.177">
+    <testcase name="Responde 422" time="0.177" classname="2AutenticacionRegistrarConClaveCorta"/>
+    <testcase name="Mensaje claro" time="0.177" classname="2AutenticacionRegistrarConClaveCorta"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Login con clave incorrecta" id="8a0a5390-f167-4d13-9828-f9d325c73f78" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="1.649">
+    <testcase name="Responde 401" time="1.649" classname="2AutenticacionLoginConClaveIncorrecta"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Login correcto" id="8ee9f9fa-7133-4137-b26f-272478f15ffc" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="1.604">
+    <testcase name="Responde 200" time="1.604" classname="2AutenticacionLoginCorrecto"/>
+    <testcase name="Entrega token" time="1.604" classname="2AutenticacionLoginCorrecto"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Ver mi usuario" id="ebcc8313-0764-4ab5-8730-8ebb685c5da2" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.159">
+    <testcase name="Responde 200" time="0.159" classname="2AutenticacionVerMiUsuario"/>
+    <testcase name="Rol user" time="0.159" classname="2AutenticacionVerMiUsuario"/>
+  </testsuite>
+  <testsuite name="2. Autenticacion / Pedir datos sin token" id="93b76751-0768-4f21-9fc5-8d5c70fd3be2" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.175">
+    <testcase name="Responde 401" time="0.175" classname="2AutenticacionPedirDatosSinToken"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Crear medicamento" id="18496cda-6e2f-4bfc-9110-f670bb4ae562" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.195">
+    <testcase name="Responde 201" time="0.195" classname="3MedicamentosCrearMedicamento"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Crear medicamento sin nombre" id="751d83c3-17e0-400e-a0f8-88041f2de5d7" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.187">
+    <testcase name="Responde 422" time="0.187" classname="3MedicamentosCrearMedicamentoSinNombre"/>
+    <testcase name="Mensaje claro" time="0.187" classname="3MedicamentosCrearMedicamentoSinNombre"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Listar medicamentos" id="96f9c2fb-5b37-4989-b5b9-94945daee500" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.163">
+    <testcase name="Responde 200" time="0.163" classname="3MedicamentosListarMedicamentos"/>
+    <testcase name="Solo ve el suyo" time="0.163" classname="3MedicamentosListarMedicamentos"/>
+  </testsuite>
+  <testsuite name="3. Medicamentos / Editar medicamento" id="47140317-4540-4bbb-8351-625163c7662e" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.204">
+    <testcase name="Responde 200" time="0.204" classname="3MedicamentosEditarMedicamento"/>
+    <testcase name="Dosis actualizada" time="0.204" classname="3MedicamentosEditarMedicamento"/>
+  </testsuite>
+  <testsuite name="4. Horarios / Crear horario semanal lunes y jueves" id="7326e384-42a2-40ba-96ae-ed752dbdcee3" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.197">
+    <testcase name="Responde 201" time="0.197" classname="4HorariosCrearHorarioSemanalLunesYJueves"/>
+  </testsuite>
+  <testsuite name="4. Horarios / Crear horario sin horas" id="5535bbde-c626-4fa3-ae77-632b6ca254a7" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.185">
+    <testcase name="Responde 422" time="0.185" classname="4HorariosCrearHorarioSinHoras"/>
+  </testsuite>
+  <testsuite name="4. Horarios / Ver horarios del medicamento" id="730dbe12-2e59-4ffe-935f-9e2cec5d0b30" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.186">
+    <testcase name="Responde 200" time="0.186" classname="4HorariosVerHorariosDelMedicamento"/>
+    <testcase name="Un horario" time="0.186" classname="4HorariosVerHorariosDelMedicamento"/>
+  </testsuite>
+  <testsuite name="5. Recordatorios / Crear recordatorio" id="77f64a30-71b5-4696-bf6d-442b5c04da3c" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.176">
+    <testcase name="Responde 201" time="0.176" classname="5RecordatoriosCrearRecordatorio"/>
+  </testsuite>
+  <testsuite name="5. Recordatorios / Ver proximas dosis" id="194f798b-a132-4ca4-9976-985bc7bec363" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.182">
+    <testcase name="Responde 200" time="0.182" classname="5RecordatoriosVerProximasDosis"/>
+  </testsuite>
+  <testsuite name="6. Tomas / Registrar toma" id="e8aa937e-395b-49e0-bbfa-cd5c7fab1c71" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.191">
+    <testcase name="Responde 201" time="0.191" classname="6TomasRegistrarToma"/>
+  </testsuite>
+  <testsuite name="6. Tomas / Registrar toma con cantidad 0" id="480a96ec-1bac-42e0-a891-247d7a5785d0" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.181">
+    <testcase name="Responde 422" time="0.181" classname="6TomasRegistrarTomaConCantidad0"/>
+    <testcase name="Mensaje claro" time="0.181" classname="6TomasRegistrarTomaConCantidad0"/>
+  </testsuite>
+  <testsuite name="7. Citas / Crear cita" id="ea2f3db9-228f-4c2d-9637-9c31b7662147" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.176">
+    <testcase name="Responde 201" time="0.176" classname="7CitasCrearCita"/>
+  </testsuite>
+  <testsuite name="7. Citas / Crear cita con fecha que no existe" id="71a2b332-868e-4b35-b178-3cd175c914fa" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.158">
+    <testcase name="Responde 422" time="0.158" classname="7CitasCrearCitaConFechaQueNoExiste"/>
+    <testcase name="Mensaje claro" time="0.158" classname="7CitasCrearCitaConFechaQueNoExiste"/>
+  </testsuite>
+  <testsuite name="7. Citas / Crear cita con hora invalida" id="d14641e2-184f-4449-add5-92a77a6445e3" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.187">
+    <testcase name="Responde 422" time="0.187" classname="7CitasCrearCitaConHoraInvalida"/>
+    <testcase name="Mensaje claro" time="0.187" classname="7CitasCrearCitaConHoraInvalida"/>
+  </testsuite>
+  <testsuite name="7. Citas / Crear segunda cita" id="402fdd0e-f39c-46cf-a4df-b1cb46ced689" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.187">
+    <testcase name="Responde 201" time="0.187" classname="7CitasCrearSegundaCita"/>
+  </testsuite>
+  <testsuite name="7. Citas / Crear tercera cita" id="c290a57d-e778-4ae4-99eb-2727661bb8ff" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.163">
+    <testcase name="Responde 201" time="0.163" classname="7CitasCrearTerceraCita"/>
+  </testsuite>
+  <testsuite name="7. Citas / Cuarta cita de usuario normal (limite)" id="1a5bfa57-47ba-4db0-9ad2-4f837bbdf050" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.189">
+    <testcase name="Responde 403" time="0.189" classname="7CitasCuartaCitaDeUsuarioNormalLimite"/>
+  </testsuite>
+  <testsuite name="8. Perfil / Guardar perfil" id="04fa4a45-15e7-4d5c-b5f1-3e6880c0c5db" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.206">
+    <testcase name="Responde 200" time="0.206" classname="8PerfilGuardarPerfil"/>
+  </testsuite>
+  <testsuite name="8. Perfil / Guardar perfil con zona horaria invalida" id="b790edbf-9682-4aeb-b7c6-40fbbe8dab45" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.191">
+    <testcase name="Responde 422" time="0.191" classname="8PerfilGuardarPerfilConZonaHorariaInvalida"/>
+    <testcase name="Mensaje claro" time="0.191" classname="8PerfilGuardarPerfilConZonaHorariaInvalida"/>
+  </testsuite>
+  <testsuite name="8. Perfil / Ver perfil" id="f4590593-fe43-463d-b131-b9a4131b0ce4" timestamp="2026-12-29T00:58:27.740Z" tests="2" failures="0" errors="0" time="0.159">
+    <testcase name="Responde 200" time="0.159" classname="8PerfilVerPerfil"/>
+    <testcase name="Nombre guardado" time="0.159" classname="8PerfilVerPerfil"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar toma" id="25dcb4e5-5a70-4703-aac9-f08d4b6380cc" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.164">
+    <testcase name="Responde 204" time="0.164" classname="9LimpiezaBorrarToma"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar recordatorio" id="ffc2f8ff-6def-4d6a-96bf-971adb301f45" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.163">
+    <testcase name="Responde 204" time="0.163" classname="9LimpiezaBorrarRecordatorio"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar horarios" id="27f482ec-89ee-4766-af9c-51fff88e3896" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.188">
+    <testcase name="Responde 204" time="0.188" classname="9LimpiezaBorrarHorarios"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar medicamento" id="9bfb2348-306f-4916-82b1-9b0c1b5a8caa" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.162">
+    <testcase name="Responde 204" time="0.162" classname="9LimpiezaBorrarMedicamento"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar cita 1" id="5f823177-0f46-4b9c-a247-b3a17a641b79" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.166">
+    <testcase name="Responde 204" time="0.166" classname="9LimpiezaBorrarCita1"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar cita 2" id="fdb4ac7e-6833-437c-8549-296e77e87c22" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.190">
+    <testcase name="Responde 204" time="0.190" classname="9LimpiezaBorrarCita2"/>
+  </testsuite>
+  <testsuite name="9. Limpieza / Borrar cita 3" id="01800673-9c67-424b-a3fa-814b96c073d2" timestamp="2026-12-29T00:58:27.740Z" tests="1" failures="0" errors="0" time="0.182">
+    <testcase name="Responde 204" time="0.182" classname="9LimpiezaBorrarCita3"/>
+  </testsuite>
+</testsuites>

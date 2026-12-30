@@ -30,6 +30,9 @@ class TypedPage(ft.Page):
     show_settings: Callable | None = None
     show_analytics: Callable | None = None
 
+    # Cerrar sesión
+    logout: Callable | None = None
+
     # Repositories
     appointment_repo: Any = None
     medication_repo: Any = None

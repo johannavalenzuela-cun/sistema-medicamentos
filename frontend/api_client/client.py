@@ -6,9 +6,12 @@ siguen funcionando igual pero los datos viven en el backend (PostgreSQL).
 """
 
 import os
+from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import httpx
+from dotenv import load_dotenv
 
 from api_client import serializers as s
 from models.appointment import Appointment
@@ -19,7 +22,21 @@ from models.reminder_event import ReminderEvent
 from models.schedule import Schedule
 from models.user_profile import UserProfile
 
-DEFAULT_API_URL = os.getenv("HEALTH_API_URL", "http://127.0.0.1:8000")
+current_dir = Path(__file__).resolve().parent
+
+env_path = next(
+    (parent / ".env" for parent in [current_dir, *current_dir.parents]
+     if (parent / ".env").is_file()),
+    None
+)
+
+if env_path:
+    load_dotenv(env_path)
+    print(f".env encontrado: {env_path}")
+else:
+    print("ERROR: No se encontró el archivo .env")
+
+DEFAULT_API_URL = os.getenv("HEALTH_API_URL", "http://127.0.0.1:8001")
 
 
 class ApiError(Exception):
@@ -34,25 +51,100 @@ class ApiValidationError(ApiError):
     """La API rechazó los datos enviados (HTTP 422)."""
 
 
+class UnauthorizedError(ApiError):
+    """Credenciales malas o sesión vencida (HTTP 401)."""
+
+
+def _detail(response: httpx.Response, default: str) -> str:
+    try:
+        return str(response.json().get("detail", default))
+    except (ValueError, AttributeError):
+        return default
+
+
 class _Http:
     """Envoltura de httpx que traduce los códigos HTTP a excepciones."""
 
     def __init__(self, base_url: str, timeout: float = 10.0):
         self.client = httpx.Client(base_url=base_url, timeout=timeout)
+        # Solo en memoria: al cerrar la app toca volver a entrar.
+        self.token: str | None = None
+        # Avisa cuando la sesión venció.
+        self.on_session_expired: Callable[[], None] | None = None
 
     def request(self, method: str, path: str, **kwargs) -> Any:
+        if self.token:
+            kwargs["headers"] = {
+                **kwargs.get("headers", {}),
+                "Authorization": f"Bearer {self.token}",
+            }
+
         try:
             response = self.client.request(method, path, **kwargs)
         except httpx.HTTPError as e:
             raise ApiError(f"No se pudo conectar con la API: {e}") from e
 
+        if response.status_code == 401:
+            had_session = self.token is not None
+            self.token = None
+            if had_session and self.on_session_expired:
+                self.on_session_expired()
+            raise UnauthorizedError(_detail(response, "Debes iniciar sesión."))
         if response.status_code == 404:
-            raise NotFoundError(response.json().get("detail", "No encontrado"))
+            raise NotFoundError(_detail(response, "No encontrado"))
         if response.status_code == 422:
-            raise ApiValidationError(str(response.json().get("detail")))
+            raise ApiValidationError(_detail(response, "Datos no válidos"))
         if response.is_error:
-            raise ApiError(f"Error {response.status_code}: {response.text}")
+            raise ApiError(_detail(response, f"Error {response.status_code}: {response.text}"))
         return response.json() if response.content else None
+
+
+class AuthApi:
+    def __init__(self, http: _Http):
+        self.http = http
+        self.username: str | None = None
+
+    @property
+    def is_logged_in(self) -> bool:
+        return self.http.token is not None
+
+    def _start_session(self, data: dict) -> None:
+        self.http.token = data["access_token"]
+        self.username = data["username"]
+
+    def register(self, username: str, password: str, question: str, answer: str) -> None:
+        data = self.http.request(
+            "POST",
+            "/auth/register",
+            json={
+                "username": username,
+                "password": password,
+                "security_question": question,
+                "security_answer": answer,
+            },
+        )
+        self._start_session(data)
+
+    def login(self, username: str, password: str) -> None:
+        data = self.http.request(
+            "POST", "/auth/login", json={"username": username, "password": password}
+        )
+        self._start_session(data)
+
+    def logout(self) -> None:
+        self.http.token = None
+        self.username = None
+
+    def get_security_question(self, username: str) -> str:
+        data = self.http.request("GET", "/auth/security-question", params={"username": username})
+        return data["security_question"]
+
+    def reset_password(self, username: str, answer: str, new_password: str) -> None:
+        self.http.request(
+            "POST",
+            "/auth/reset-password",
+            json={"username": username, "security_answer": answer, "new_password": new_password},
+        )
 
 
 class MedicationApi:
@@ -217,6 +309,7 @@ class ApiClient:
     def __init__(self, base_url: str = DEFAULT_API_URL):
         self.base_url = base_url
         self.http = _Http(base_url)
+        self.auth = AuthApi(self.http)
         self.medications = MedicationApi(self.http)
         self.schedules = ScheduleApi(self.http)
         self.appointments = AppointmentApi(self.http)

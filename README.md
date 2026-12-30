@@ -3,6 +3,26 @@
 > Proyecto derivado de [reory/Health-Tracker-App](https://github.com/reory/Health-Tracker-App)
 > (© Roy Peters, licencia MIT, ver `LICENSE`). La documentación original se conserva más abajo.
 
+## Versión publicada
+
+| Qué | Dónde |
+|---|---|
+| App web | https://sistema-medicamentos-1.onrender.com/ |
+| API | https://sistema-medicamentos-e6v1.onrender.com/ |
+| Documentación de la API (Swagger) | https://sistema-medicamentos-e6v1.onrender.com/docs |
+| Escritorio (.exe) y celular (.apk) | [Releases](https://github.com/johannavalenzuela-cun/sistema-medicamentos/releases) |
+
+**Cuentas de prueba:**
+
+| Rol | Usuario | Contraseña | Qué puede hacer |
+|---|---|---|---|
+| Usuario normal | `usuario_test` | `usuario_test` | Todo, con un límite de 3 citas |
+| Usuario pro | `usuario_admin` | `usuario_admin` | Todo, sin límite de citas |
+
+También se puede crear una cuenta nueva desde la app (queda como usuario normal).
+
+Los servicios están en el plan gratuito de Render: si nadie los usa por un rato se apagan, y la primera vez pueden tardar cerca de un minuto en responder.
+
 ## Estructura
 
 ```
@@ -13,7 +33,7 @@ backend/    API REST con FastAPI + PostgreSQL (SQLAlchemy 2)
   data/           tablas de PostgreSQL y repositorios
   models/         modelos de dominio (dataclasses)
   validators/     reglas de validación
-  services/       lógica de horarios y recordatorios
+  services/       lógica de horarios, recordatorios y autenticación
   tests/          pruebas unitarias y de la API
 frontend/   App Flet (escritorio / web / móvil) que consume la API
   main.py         arranque de la app
@@ -30,7 +50,7 @@ frontend/   App Flet (escritorio / web / móvil) que consume la API
 
 Requisitos: Python 3.12, [uv](https://docs.astral.sh/uv/) y PostgreSQL (probado con la versión 18, instalado como servicio de Windows; no se usa Docker).
 
-Todos los comandos son para **Git Bash** y se ejecutan desde la carpeta raíz del proyecto (`Health-Tracker-App-copia`).
+Todos los comandos son para **Git Bash** y se ejecutan desde la carpeta raíz del proyecto (`Health-Tracker-App`).
 
 ### Preparación (una sola vez)
 
@@ -44,8 +64,9 @@ cp .env.example .env
 python -m uv sync
 cd ..
 
-# 3. Instalación del frontend
+# 3. Configuración e instalación del frontend
 cd frontend
+cp .env.example .env
 python -m uv sync
 cd ..
 ```
@@ -56,7 +77,7 @@ Se crean el usuario `health_app` y las bases `health_tracker` (la de la app) y `
 
 La API siempre debe estar encendida primero. Cada parte va en **su propia terminal** y se detiene con `Ctrl+C`.
 
-La API se levanta en el puerto **8001**. El 8000 se deja libre porque lo suelen usar otros proyectos (otra API con uvicorn, por ejemplo) y, si está ocupado, la app termina hablando con la API equivocada. Los dos frontends reciben la dirección de la API en la variable `HEALTH_API_URL`.
+La API se levanta en el puerto **8001**. El 8000 se deja libre porque lo suelen usar otros proyectos (otra API con uvicorn, por ejemplo) y, si está ocupado, la app termina hablando con la API equivocada. Los dos frontends reciben la dirección de la API en la variable `HEALTH_API_URL`, que se guarda en `frontend/.env` (copiado de `frontend/.env.example`).
 
 **Terminal 1: backend (API)**
 ```bash
@@ -80,9 +101,40 @@ Abrir http://localhost:8550 en el navegador. La terminal se queda sin mostrar na
 
 Escritorio y web pueden estar abiertos al mismo tiempo: los dos usan la misma API y ven los mismos datos.
 
+### Cuentas de usuario
+
+Al abrir la app aparece la pantalla de acceso, con tres opciones en el mismo lugar:
+
+- **Ingresar** con usuario y contraseña.
+- **Crear cuenta**: se elige un usuario, una contraseña (mínimo 8 caracteres) y una pregunta de seguridad con su respuesta.
+- **¿Olvidaste tu contraseña?**: se responde la pregunta de seguridad y se define ahí mismo la nueva contraseña. No se envía ningún correo.
+
+Cada cuenta solo ve sus propios medicamentos, horarios, citas y perfil. La sesión se cierra desde **Perfil → Cerrar sesión**, y también al cerrar la app.
+
+Cómo se protege:
+
+- La contraseña y la respuesta de seguridad se guardan como **hash Argon2** (no se pueden leer ni revertir, ni siquiera desde la base de datos).
+- Tras 5 intentos fallidos de contraseña o de respuesta, la cuenta se bloquea 15 minutos.
+- Al ingresar, la API entrega un token firmado (JWT) que dura 12 horas; la app lo envía en cada petición. La clave de firma es `SECRET_KEY` en `backend/.env`.
+
+**Si ya tenías la base de datos creada antes de este cambio**, hay que actualizarla una vez (borra los datos de desarrollo anteriores, que no tenían dueño):
+
+```bash
+cd backend
+"/c/Program Files/PostgreSQL/18/bin/psql.exe" -U health_app -d health_tracker -f scripts/migrar_autenticacion.sql
+```
+
+**Si ya tenías la base de datos creada antes de los roles** (usuario normal y usuario pro), hay que agregar la columna `role` una vez. Este script no borra datos y se puede ejecutar más de una vez:
+
+```bash
+cd backend
+"/c/Program Files/PostgreSQL/18/bin/psql.exe" -U health_app -d health_tracker -f scripts/agregar_rol_users.sql
+```
+
 ### Si algo falla
+- **Error 500 o pantalla en blanco justo después de ingresar, tras actualizar el código:** falta actualizar la base de datos (ver el final de "Cuentas de usuario").
 - **"No se pudo conectar con el servidor" con la API apagada:** encenderla (terminal 1) y presionar **Reintentar**.
-- **"No se pudo conectar con el servidor" con la API encendida:** el frontend está apuntando a otro puerto. Revisar que el comando lleve `HEALTH_API_URL` con el mismo puerto de la terminal 1. Sin esa variable el frontend busca la API en `http://127.0.0.1:8000`. Para confirmar qué API responde, abrir http://127.0.0.1:8001/docs: deben aparecer las rutas `/medications` y `/appointments`.
+- **"No se pudo conectar con el servidor" con la API encendida:** el frontend está apuntando a otro puerto. Revisar que `HEALTH_API_URL` (en `frontend/.env` o en el comando) tenga el mismo puerto de la terminal 1. Sin esa variable el frontend busca la API en `http://127.0.0.1:8001`. Para confirmar qué API responde, abrir http://127.0.0.1:8001/docs: deben aparecer las rutas `/medications` y `/appointments`.
 - **"error while attempting to bind on address" o "solo se permite un uso de cada dirección":** ese puerto ya está ocupado, normalmente por otra copia de la API o de la web que quedó abierta. Cerrarla con `Ctrl+C` en su terminal, o usar otro puerto (`--port 8002` en la API y el mismo número en `HEALTH_API_URL`, o `FLET_SERVER_PORT=8551` en la web).
 
 ## Pruebas
@@ -91,6 +143,21 @@ Escritorio y web pueden estar abiertos al mismo tiempo: los dos usan la misma AP
 (cd backend  && python -m uv run pytest)   # las pruebas de la API usan health_tracker_test
 (cd frontend && python -m uv run pytest)
 ```
+
+## Documentación
+
+La documentación del proyecto está en la carpeta [`docs/`](docs/):
+
+- [`docs/Documento Final.pdf`](<docs/Documento Final.pdf>): documento final del proyecto en formato IEEE.
+- [`docs/Requisitos funcionales y no funcionales.docx`](<docs/Requisitos funcionales y no funcionales.docx>): requisitos del sistema y su estado.
+- [`docs/uml/`](docs/uml/): diagramas UML en draw.io (arquitectura, casos de uso, clases, componentes, despliegue y secuencia).
+- [`docs/bd/`](docs/bd/): modelo de la base de datos en PDF. También se puede ver en [dbdocs](https://dbdocs.io/julian-david-anturi-duque/health-tracker-db?view=table_structure).
+- [`docs/pruebas/`](docs/pruebas/): resultados de pytest y cobertura, colección de Postman con sus reportes, casos de prueba funcionales y registro de defectos.
+- [`docs/metricas/`](docs/metricas/): métricas antes y después con Radon, Ruff y pytest-cov.
+- [`docs/gestión/`](docs/gestión/): hoja de tareas del equipo.
+- [`docs/registro_revision_hallazgos.md`](docs/registro_revision_hallazgos.md): hallazgos de la auditoría de calidad.
+
+Video de sustentación: [ver en Google Drive](https://drive.google.com/file/d/1Or_bZmr4krEz53DOUOAsLImOfe6PuSc7/view?usp=sharing).
 
 ---
 

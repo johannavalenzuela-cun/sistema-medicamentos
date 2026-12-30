@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 
 from api.routes import (
     appointments,
+    auth,
     intake_logs,
     medications,
     profile,
@@ -22,16 +23,23 @@ from api.routes import (
 from config import settings
 from data.database import init_db
 from data.errors import DatabaseError, NotFoundError
+from data.user_repository import UsernameTakenError
+from services.auth_service import AccountLockedError, AuthError, AuthValidationError
+from validators.appointment_validator import AppointmentValidationError
 from validators.intake_log_validator import IntakeLogValidationError
 from validators.medication_validator import MedicationValidationError
 from validators.reminder_validator import ReminderValidationError
 from validators.schedule_validator import ScheduleValidationError
+from validators.user_profile_validator import UserProfileValidationError
 
 VALIDATION_ERRORS = (
     MedicationValidationError,
     ScheduleValidationError,
     ReminderValidationError,
     IntakeLogValidationError,
+    AppointmentValidationError,
+    UserProfileValidationError,
+    AuthValidationError,
 )
 
 
@@ -74,11 +82,33 @@ for error_type in VALIDATION_ERRORS:
         )
 
 
+@app.exception_handler(AuthError)
+async def auth_error_handler(_: Request, exc: AuthError):
+    return JSONResponse(status_code=status.HTTP_401_UNAUTHORIZED, content={"detail": str(exc)})
+
+
+@app.exception_handler(AccountLockedError)
+async def account_locked_handler(_: Request, exc: AccountLockedError):
+    return JSONResponse(status_code=status.HTTP_423_LOCKED, content={"detail": str(exc)})
+
+
+@app.exception_handler(UsernameTakenError)
+async def username_taken_handler(_: Request, exc: UsernameTakenError):
+    return JSONResponse(
+        status_code=status.HTTP_409_CONFLICT,
+        content={"detail": "Ese nombre de usuario ya está en uso."},
+    )
+
+@app.get("/")
+def root():
+    return {"status": "ok", "message": "Health Tracker API is running"}
+
+
 @app.get("/health", tags=["Sistema"])
 def health():
     """Permite al frontend comprobar que la API está en línea."""
     return {"status": "ok"}
 
 
-for module in (medications, schedules, appointments, reminders, intake_logs, profile):
+for module in (auth, medications, schedules, appointments, reminders, intake_logs, profile):
     app.include_router(module.router)

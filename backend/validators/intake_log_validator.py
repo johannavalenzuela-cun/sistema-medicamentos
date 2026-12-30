@@ -88,8 +88,8 @@ class IntakeLogValidator:
             raise IntakeLogValidationError("La cantidad tomada debe ser un número.")
 
         # amount_taken must be non-negative.
-        if log.amount_taken < 0:
-            raise IntakeLogValidationError("La cantidad tomada no puede ser negativa.")
+        if log.amount_taken <= 0:
+            raise IntakeLogValidationError("La cantidad tomada debe ser mayor que 0.")
 
     @staticmethod
     def _validate_notes(log: IntakeLog):

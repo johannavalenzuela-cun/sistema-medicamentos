@@ -1,7 +1,8 @@
-from fastapi import APIRouter, status
+from fastapi import APIRouter, HTTPException, status
 
 from api.dependencies import AppointmentRepoDep
 from api.schemas import AppointmentIn, AppointmentOut
+from data.appointment_repository import FreeAppointmentLimitError
 from data.errors import NotFoundError
 from models.appointment import Appointment
 
@@ -15,7 +16,13 @@ def list_appointments(repo: AppointmentRepoDep):
 
 @router.post("", response_model=AppointmentOut, status_code=status.HTTP_201_CREATED)
 def create_appointment(body: AppointmentIn, repo: AppointmentRepoDep):
-    return repo.add(Appointment(id="", **body.model_dump()))
+    try:
+        return repo.add(Appointment(id="", **body.model_dump()))
+    except FreeAppointmentLimitError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=str(exc)
+            )
 
 
 @router.get("/{appointment_id}", response_model=AppointmentOut)
@@ -24,7 +31,6 @@ def get_appointment(appointment_id: str, repo: AppointmentRepoDep):
     if appointment is None:
         raise NotFoundError(f"Appointment with id {appointment_id} not found")
     return appointment
-
 
 @router.put("/{appointment_id}", response_model=AppointmentOut)
 def update_appointment(appointment_id: str, body: AppointmentIn, repo: AppointmentRepoDep):

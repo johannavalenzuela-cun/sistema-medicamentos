@@ -7,18 +7,25 @@ from data.tables import UserProfileRow
 
 # Import Models.
 from models.user_profile import UserProfile
+from validators.user_profile_validator import UserProfileValidator
 
 
 class UserProfileRepository:
-    """Handle loading and saving the single UserProfile record."""
+    """Handle loading and saving the user's profile."""
 
-    def __init__(self, session: Session):
+    def __init__(self, session: Session, user_id: str):
         self.session = session
+        self.user_id = user_id
+
+    def _get_row(self) -> UserProfileRow | None:
+        return self.session.scalars(
+            select(UserProfileRow).where(UserProfileRow.user_id == self.user_id)
+        ).first()
 
     def get_profile(self) -> UserProfile | None:
         """Returns the stored UserProfile, or None if not set."""
 
-        row = self.session.scalars(select(UserProfileRow).limit(1)).first()
+        row = self._get_row()
         if row is None:
             return None
 
@@ -35,13 +42,16 @@ class UserProfileRepository:
         )
 
     def save_profile(self, profile: UserProfile) -> UserProfile:
-        """Insert or update the (single) UserProfile row."""
+        """Insert or update the user's profile."""
 
-        row = self.session.scalars(select(UserProfileRow).limit(1)).first()
+        UserProfileValidator.validate(profile)
+        row = self._get_row()
         now = datetime.now(UTC)
 
         if row is None:
-            row = UserProfileRow(id=profile.id, created_at=profile.created_at)
+            row = UserProfileRow(
+                id=profile.id, user_id=self.user_id, created_at=profile.created_at
+            )
             self.session.add(row)
 
         row.name = profile.name

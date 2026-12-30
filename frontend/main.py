@@ -13,6 +13,7 @@ from screens.dashboard_view import dashboard_view
 from screens.edit_appointment_view import edit_appointment_view
 from screens.edit_medication_view import edit_medication_view
 from screens.edit_schedule_view import edit_schedule_view
+from screens.login_view import login_view
 from screens.medications_view import medications_view
 from screens.offline_view import offline_view
 from screens.settings_view import settings_view
@@ -23,6 +24,7 @@ from services.notification_service import NotificationService
 from services.scheduler_service import SchedulerService
 
 # Diseño: colores, fuentes y navegación adaptable.
+from ui import components as ui
 from ui import theme
 from ui.layout import layout_mode
 
@@ -48,12 +50,28 @@ def main(page: TypedPage):
     # Conexión con el backend (FastAPI + PostgreSQL).
     page.db = ApiClient()
 
+    def show_login():
+        page.views.clear()
+        page.views.append(login_view(page, on_success=lambda: start_app(page)))
+        page.update()
+
+    def logout(message: str | None = None):
+        if page.scheduler:
+            page.scheduler.stop()
+        page.on_resized = None
+        page.db.auth.logout()
+        show_login()
+        if message:
+            ui.notify(page, message, kind="info")
+
+    page.logout = logout
+    page.db.http.on_session_expired = lambda: logout("Tu sesión venció. Ingresa de nuevo.")
+
     if not page.db.is_online():
         # Muestra la pantalla de "sin conexión"; el botón Reintentar vuelve a probar.
         def retry():
             if page.db.is_online():
-                page.views.clear()
-                start_app(page)
+                show_login()
             else:
                 page.views.clear()
                 page.views.append(offline_view(page, retry))
@@ -63,11 +81,11 @@ def main(page: TypedPage):
         page.update()
         return
 
-    start_app(page)
+    show_login()
 
 
 def start_app(page: TypedPage):
-    """Arranca servicios y navegación cuando la API ya está disponible."""
+    """Arranca servicios y navegación cuando la sesión ya está iniciada."""
 
     # Notification service needs the page
     notifier = NotificationService(page, page.db.medications)

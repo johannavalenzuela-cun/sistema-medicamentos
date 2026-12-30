@@ -1,50 +1,4 @@
-"""Pruebas de integración de la API contra una base PostgreSQL de pruebas.
-
-Usa TEST_DATABASE_URL (ver .env.example). Si la base no está disponible,
-las pruebas se marcan como omitidas (skipped) en lugar de fallar.
-"""
-
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy.exc import OperationalError
-from sqlalchemy.orm import sessionmaker
-
-from config import settings
-from data.database import build_engine, get_session
-from data.tables import Base
-from main import app
-
-
-@pytest.fixture(scope="module")
-def engine():
-    test_engine = build_engine(settings.test_database_url)
-    try:
-        with test_engine.connect():
-            pass
-    except OperationalError:
-        pytest.skip("Base de datos de pruebas no disponible (ver scripts/crear_bd.sql)")
-    yield test_engine
-    test_engine.dispose()
-
-
-@pytest.fixture
-def client(engine):
-    # Base limpia para cada prueba.
-    Base.metadata.drop_all(engine)
-    Base.metadata.create_all(engine)
-    TestSession = sessionmaker(bind=engine, expire_on_commit=False)
-
-    def override_session():
-        session = TestSession()
-        try:
-            yield session
-        finally:
-            session.close()
-
-    app.dependency_overrides[get_session] = override_session
-    # Sin "with": no se ejecuta el lifespan, que crearía tablas en la base real.
-    yield TestClient(app)
-    app.dependency_overrides.clear()
+"""Pruebas de integración de la API contra una base PostgreSQL de pruebas."""
 
 
 def create_medication(client, **overrides):
@@ -115,7 +69,7 @@ def test_schedule_requires_existing_medication(client):
         "/schedules",
         json={"medication_id": "no-existe", "times": ["08:00"], "start_date": "2026-12-01"},
     )
-    assert response.status_code == 500
+    assert response.status_code == 404
 
 
 def test_appointment_crud(client):
@@ -141,7 +95,7 @@ def test_intake_log_filter_by_medication(client):
     assert [log["amount_taken"] for log in logs] == [1]
 
 
-def test_profile_is_single_record(client):
+def test_profile_is_single_record_per_user(client):
     assert client.get("/profile").status_code == 404
 
     client.put("/profile", json={"name": "Ana", "preferred_units": {"weight": "kg"}})

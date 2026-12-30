@@ -228,3 +228,38 @@ def test_get_overdue_doses_returns_past_only():
     overdue = engine.get_overdue_doses()
 
     assert len(overdue) == 1
+
+def _engine():
+    return ScheduleEngine(FakeMedicationRepo([]), FakeScheduleRepo({}))
+
+
+def test_weekly_schedule_only_uses_chosen_days():
+    """Semanal con lunes y jueves: solo da dosis esos días."""
+
+    monday = datetime(2027, 1, 4).date()
+    schedule = Schedule(
+        times=[time(8, 0)],
+        frequency="weekly",
+        days_of_week=[0, 3],
+        start_date=monday,
+        end_date=monday + timedelta(days=13),
+    )
+
+    days = [dt.weekday() for dt in _engine().generate_dose_events(schedule)]
+
+    assert days == [0, 3, 0, 3]
+
+
+def test_daily_schedule_ignores_chosen_days():
+    """Diaria: todos los días, aunque haya días marcados."""
+
+    monday = datetime(2027, 1, 4).date()
+    schedule = Schedule(
+        times=[time(8, 0)],
+        frequency="daily",
+        days_of_week=[0],
+        start_date=monday,
+        end_date=monday + timedelta(days=6),
+    )
+
+    assert len(_engine().generate_dose_events(schedule)) == 7

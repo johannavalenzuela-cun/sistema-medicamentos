@@ -28,7 +28,6 @@ NAV_ITEMS = [
     NavItem("inicio", "Inicio", "house", "house-fill", "show_dashboard"),
     NavItem("medicamentos", "Medicinas", "capsule", "capsule", "show_medications"),
     NavItem("citas", "Citas", "calendar3", "calendar3-fill", "show_appointments"),
-    NavItem("analisis", "Análisis", "bar-chart-line", "bar-chart-line-fill", "show_analytics"),
     NavItem("perfil", "Perfil", "person", "person-fill", "show_user_profile"),
 ]
 SETTINGS_ITEM = NavItem("configuracion", "Configuración", "gear", "gear-fill", "show_settings")

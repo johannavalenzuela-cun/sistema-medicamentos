@@ -43,6 +43,10 @@ CODES = {
     "heart-pulse": 0xF76F,
     "journal-text": 0xF444,
     "inbox": 0xF42D,
+    "box-arrow-in-right": 0xF1BE,
+    "box-arrow-right": 0xF1C3,
+    "person-plus": 0xF4DD,
+    "arrow-right": 0xF138,
 }
 
 

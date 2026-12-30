@@ -14,6 +14,42 @@ class OutModel(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# --- Autenticación ---
+# Las reglas las revisa AuthService, para dar los mensajes en español.
+class RegisterIn(BaseModel):
+    username: str
+    password: str
+    security_question: str
+    security_answer: str
+
+
+class LoginIn(BaseModel):
+    username: str
+    password: str
+
+
+class ResetPasswordIn(BaseModel):
+    username: str
+    security_answer: str
+    new_password: str
+
+
+class TokenOut(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    username: str
+
+
+class SecurityQuestionOut(BaseModel):
+    security_question: str
+
+
+class UserOut(OutModel):
+    id: str
+    username: str
+    role: str
+
+
 # --- Horarios (schedules) ---
 class ScheduleIn(BaseModel):
     medication_id: str

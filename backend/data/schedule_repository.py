@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 # Import Data.
 from data.errors import DatabaseError, NotFoundError
+from data.ownership import owned_medication_ids, require_owned_medication
 from data.tables import ScheduleRow
 
 # Import Models.
@@ -33,8 +34,9 @@ class ScheduleRepositoryProtocol(Protocol):
 class ScheduleRepository(ScheduleRepositoryProtocol):
     """PostgreSQL-backed repository for Schedule objects."""
 
-    def __init__(self, session: Session):
+    def __init__(self, session: Session, user_id: str):
         self.session = session
+        self.user_id = user_id
 
     # CRUD operations. (Create, Read Update and Delete operations.)
     def add(self, schedule: Schedule, commit: bool = True) -> Schedule:
@@ -45,6 +47,7 @@ class ScheduleRepository(ScheduleRepositoryProtocol):
             schedule.id = str(uuid.uuid4())
 
         ScheduleValidator.validate(schedule)
+        require_owned_medication(self.session, self.user_id, schedule.medication_id)
 
         try:
             self.session.add(self._to_row(schedule))
@@ -59,22 +62,19 @@ class ScheduleRepository(ScheduleRepositoryProtocol):
     def get_all(self) -> list[Schedule]:
         """Return a list of all schedules."""
 
-        rows = self.session.scalars(select(ScheduleRow)).all()
+        rows = self.session.scalars(self._owned()).all()
         return [self._to_model(row) for row in rows]
 
     def get_by_id(self, schedule_id: str) -> Schedule:
         """Fetch a schedule from the database."""
 
-        row = self.session.get(ScheduleRow, schedule_id)
-        if row is None:
-            raise NotFoundError(f"Schedule with id {schedule_id} not found")
-        return self._to_model(row)
+        return self._to_model(self._get_row(schedule_id))
 
     def get_by_medication(self, medication_id: str) -> list[Schedule]:
         """Return all schedules associated with a medication."""
 
         rows = self.session.scalars(
-            select(ScheduleRow)
+            self._owned()
             .where(ScheduleRow.medication_id == medication_id)
             .order_by(ScheduleRow.created_at)
         ).all()
@@ -85,9 +85,7 @@ class ScheduleRepository(ScheduleRepositoryProtocol):
 
         ScheduleValidator.validate(schedule)
 
-        row = self.session.get(ScheduleRow, schedule.id)
-        if row is None:
-            raise NotFoundError(f"Schedule with id {schedule.id} not found")
+        row = self._get_row(schedule.id)
 
         row.times = schedule.times
         row.frequency = schedule.frequency
@@ -107,19 +105,38 @@ class ScheduleRepository(ScheduleRepositoryProtocol):
     def delete(self, schedule_id: str) -> None:
         """Delete a schedule from the database."""
 
-        self.session.execute(delete(ScheduleRow).where(ScheduleRow.id == schedule_id))
+        self.session.execute(
+            delete(ScheduleRow).where(
+                ScheduleRow.id == schedule_id,
+                ScheduleRow.medication_id.in_(owned_medication_ids(self.user_id)),
+            )
+        )
         self.session.commit()
 
     def delete_by_medication(self, medication_id: str, commit: bool = True) -> None:
         """Delete every schedule associated with the given medication."""
 
         self.session.execute(
-            delete(ScheduleRow).where(ScheduleRow.medication_id == medication_id)
+            delete(ScheduleRow).where(
+                ScheduleRow.medication_id == medication_id,
+                ScheduleRow.medication_id.in_(owned_medication_ids(self.user_id)),
+            )
         )
         if commit:
             self.session.commit()
 
     # Internal helpers.
+    def _owned(self):
+        return select(ScheduleRow).where(
+            ScheduleRow.medication_id.in_(owned_medication_ids(self.user_id))
+        )
+
+    def _get_row(self, schedule_id: str) -> ScheduleRow:
+        row = self.session.scalars(self._owned().where(ScheduleRow.id == schedule_id)).first()
+        if row is None:
+            raise NotFoundError(f"Schedule with id {schedule_id} not found")
+        return row
+
     @staticmethod
     def _to_row(schedule: Schedule) -> ScheduleRow:
         return ScheduleRow(
