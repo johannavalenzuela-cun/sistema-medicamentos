@@ -12,7 +12,14 @@
 | Documentación de la API (Swagger) | https://sistema-medicamentos-e6v1.onrender.com/docs |
 | Escritorio (.exe) y celular (.apk) | [Releases](https://github.com/johannavalenzuela-cun/sistema-medicamentos/releases) |
 
-**Cuenta de prueba:** usuario `usuario_test`, contraseña `usuario_test`. También se puede crear una cuenta nueva desde la app.
+**Cuentas de prueba:**
+
+| Rol | Usuario | Contraseña | Qué puede hacer |
+|---|---|---|---|
+| Usuario normal | `usuario_test` | `usuario_test` | Todo, con un límite de 3 citas |
+| Usuario pro | `usuario_admin` | `usuario_admin` | Todo, sin límite de citas |
+
+También se puede crear una cuenta nueva desde la app (queda como usuario normal).
 
 Los servicios están en el plan gratuito de Render: si nadie los usa por un rato se apagan, y la primera vez pueden tardar cerca de un minuto en responder.
 
@@ -141,10 +148,16 @@ cd backend
 
 La documentación del proyecto está en la carpeta [`docs/`](docs/):
 
+- [`docs/Documento Final.pdf`](<docs/Documento Final.pdf>): documento final del proyecto en formato IEEE.
+- [`docs/Requisitos funcionales y no funcionales.docx`](<docs/Requisitos funcionales y no funcionales.docx>): requisitos del sistema y su estado.
 - [`docs/uml/`](docs/uml/): diagramas UML en draw.io (arquitectura, casos de uso, clases, componentes, despliegue y secuencia).
-- [`docs/pruebas/`](docs/pruebas/): resultados de pytest y cobertura, colección de Postman con sus reportes y casos de prueba funcionales.
+- [`docs/bd/`](docs/bd/): modelo de la base de datos en PDF. También se puede ver en [dbdocs](https://dbdocs.io/julian-david-anturi-duque/health-tracker-db?view=table_structure).
+- [`docs/pruebas/`](docs/pruebas/): resultados de pytest y cobertura, colección de Postman con sus reportes, casos de prueba funcionales y registro de defectos.
 - [`docs/metricas/`](docs/metricas/): métricas antes y después con Radon, Ruff y pytest-cov.
+- [`docs/gestión/`](docs/gestión/): hoja de tareas del equipo.
 - [`docs/registro_revision_hallazgos.md`](docs/registro_revision_hallazgos.md): hallazgos de la auditoría de calidad.
+
+Video de sustentación: [ver en Google Drive](https://drive.google.com/file/d/1Or_bZmr4krEz53DOUOAsLImOfe6PuSc7/view?usp=sharing).
 
 ---
 
