@@ -1,0 +1,185 @@
+newman
+
+Health Tracker API
+
+□ 1. Sistema
+└ API en linea
+  GET https://sistema-medicamentos-e6v1.onrender.com/health [200 OK, 374B, 863ms]
+  √  Responde 200
+  √  Estado ok
+
+□ 2. Autenticacion
+└ Registrar usuario nuevo
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/register [201 Created, 624B, 2.9s]
+  √  Responde 201
+
+└ Registrar usuario repetido
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/register [409 Conflict, 416B, 187ms]
+  √  Responde 409
+
+└ Registrar con clave corta
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/register [422 Unprocessable Entity, 438B, 177ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Login con clave incorrecta
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/login [401 Unauthorized, 416B, 1649ms]
+  √  Responde 401
+
+└ Login correcto
+  POST https://sistema-medicamentos-e6v1.onrender.com/auth/login [200 OK, 619B, 1604ms]
+  √  Responde 200
+  √  Entrega token
+
+└ Ver mi usuario
+  GET https://sistema-medicamentos-e6v1.onrender.com/auth/me [200 OK, 448B, 159ms]
+  √  Responde 200
+  √  Rol user
+
+└ Pedir datos sin token
+  GET https://sistema-medicamentos-e6v1.onrender.com/medications [401 Unauthorized, 462B, 175ms]
+  √  Responde 401
+
+□ 3. Medicamentos
+└ Crear medicamento
+  POST https://sistema-medicamentos-e6v1.onrender.com/medications [201 Created, 609B, 195ms]
+  √  Responde 201
+
+└ Crear medicamento sin nombre
+  POST https://sistema-medicamentos-e6v1.onrender.com/medications [422 Unprocessable Entity, 438B, 187ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Listar medicamentos
+  GET https://sistema-medicamentos-e6v1.onrender.com/medications [200 OK, 606B, 163ms]
+  √  Responde 200
+  √  Solo ve el suyo
+
+└ Editar medicamento
+  PUT https://sistema-medicamentos-e6v1.onrender.com/medications/58d27c1b-1bc0-49fd-9837-b379ad407f4d [200 OK, 619B, 204ms]
+  √  Responde 200
+  √  Dosis actualizada
+
+□ 4. Horarios
+└ Crear horario semanal lunes y jueves
+  POST https://sistema-medicamentos-e6v1.onrender.com/schedules [201 Created, 637B, 197ms]
+  √  Responde 201
+
+└ Crear horario sin horas
+  POST https://sistema-medicamentos-e6v1.onrender.com/schedules [422 Unprocessable Entity, 571B, 185ms]
+  √  Responde 422
+
+└ Ver horarios del medicamento
+  GET https://sistema-medicamentos-e6v1.onrender.com/medications/58d27c1b-1bc0-49fd-9837-b379ad407f4d/schedules [200 OK, 635B, 186ms]
+  √  Responde 200
+  √  Un horario
+
+□ 5. Recordatorios
+└ Crear recordatorio
+  POST https://sistema-medicamentos-e6v1.onrender.com/reminders [201 Created, 563B, 176ms]
+  √  Responde 201
+
+└ Ver proximas dosis
+  GET https://sistema-medicamentos-e6v1.onrender.com/reminders/upcoming [200 OK, 1.26kB, 182ms]
+  √  Responde 200
+
+□ 6. Tomas
+└ Registrar toma
+  POST https://sistema-medicamentos-e6v1.onrender.com/intake-logs [201 Created, 605B, 191ms]
+  √  Responde 201
+
+└ Registrar toma con cantidad 0
+  POST https://sistema-medicamentos-e6v1.onrender.com/intake-logs [422 Unprocessable Entity, 430B, 181ms]
+  √  Responde 422
+  √  Mensaje claro
+
+□ 7. Citas
+└ Crear cita
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [201 Created, 493B, 176ms]
+  √  Responde 201
+
+└ Crear cita con fecha que no existe
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [422 Unprocessable Entity, 463B, 158ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Crear cita con hora invalida
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [422 Unprocessable Entity, 452B, 187ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Crear segunda cita
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [201 Created, 493B, 187ms]
+  √  Responde 201
+
+└ Crear tercera cita
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [201 Created, 494B, 163ms]
+  √  Responde 201
+
+└ Cuarta cita de usuario normal (limite)
+  POST https://sistema-medicamentos-e6v1.onrender.com/appointments [403 Forbidden, 515B, 189ms]
+  √  Responde 403
+
+□ 8. Perfil
+└ Guardar perfil
+  PUT https://sistema-medicamentos-e6v1.onrender.com/profile [200 OK, 626B, 206ms]
+  √  Responde 200
+
+└ Guardar perfil con zona horaria invalida
+  PUT https://sistema-medicamentos-e6v1.onrender.com/profile [422 Unprocessable Entity, 457B, 191ms]
+  √  Responde 422
+  √  Mensaje claro
+
+└ Ver perfil
+  GET https://sistema-medicamentos-e6v1.onrender.com/profile [200 OK, 626B, 159ms]
+  √  Responde 200
+  √  Nombre guardado
+
+□ 9. Limpieza
+└ Borrar toma
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/intake-logs/67e2cd17-808d-4b76-bc71-b71c658de7cb [204 No Content, 347B, 164ms]
+  √  Responde 204
+
+└ Borrar recordatorio
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/reminders/ad832649-98b9-4bcf-a53f-dc47143daf22 [204 No Content, 347B, 163ms]
+  √  Responde 204
+
+└ Borrar horarios
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/medications/58d27c1b-1bc0-49fd-9837-b379ad407f4d/schedules [204 No Content, 347B, 188ms]
+  √  Responde 204
+
+└ Borrar medicamento
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/medications/58d27c1b-1bc0-49fd-9837-b379ad407f4d [204 No Content, 347B, 162ms]
+  √  Responde 204
+
+└ Borrar cita 1
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/appointments/666c4654-2e47-406e-a18b-2be346da2259 [204 No Content, 347B, 166ms]
+  √  Responde 204
+
+└ Borrar cita 2
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/appointments/75a7723c-104b-4f4d-9c5c-4f3fd2961469 [204 No Content, 347B, 190ms]
+  √  Responde 204
+
+└ Borrar cita 3
+  DELETE https://sistema-medicamentos-e6v1.onrender.com/appointments/a07605a0-d360-4e56-9c18-9b2289b5f949 [204 No Content, 347B, 182ms]
+  √  Responde 204
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                 35 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                 35 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 48 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 15.4s                                         │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 5.09kB (approx)                              │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 361ms [min: 158ms, max: 2.9s, s.d.: 567ms] │
+└───────────────────────────────────────────────────────────────────┘
