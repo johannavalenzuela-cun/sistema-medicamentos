@@ -11,6 +11,7 @@
 | API | https://sistema-medicamentos-e6v1.onrender.com/ |
 | Documentación de la API (Swagger) | https://sistema-medicamentos-e6v1.onrender.com/docs |
 | Escritorio (.exe) y celular (.apk) | [Releases](https://github.com/johannavalenzuela-cun/sistema-medicamentos/releases) |
+| Video de sustentación | [Google Drive](https://drive.google.com/file/d/1Or_bZmr4krEz53DOUOAsLImOfe6PuSc7/view?usp=sharing) |
 
 **Cuentas de prueba:**
 
@@ -22,6 +23,15 @@
 También se puede crear una cuenta nueva desde la app (queda como usuario normal).
 
 Los servicios están en el plan gratuito de Render: si nadie los usa por un rato se apagan, y la primera vez pueden tardar cerca de un minuto en responder.
+
+## Equipo
+
+| Integrante | GitHub | Rol | Qué hizo |
+|---|---|---|---|
+| Maritza Johanna Valenzuela Suárez | [@johannavalenzuela-cun](https://github.com/johannavalenzuela-cun) | Desarrollo | Repositorio y flujo de ramas, separación en backend y frontend, migración a PostgreSQL, API REST, web, login con contraseñas cifradas, validaciones, diseño de la interfaz y diagramas UML |
+| Julián David Anturi Duque | [@JulianAnturi](https://github.com/JulianAnturi) | Despliegue | Modelo entidad-relación de la base de datos y su publicación en dbdocs, roles de usuario (normal y pro, con límite de citas), despliegue de la API y la base de datos en Render con HTTPS, CORS y variables secretas, publicación de la web en un servidor siempre encendido, generación del .exe y del .apk y sus pruebas contra la API en la nube, integración de las tres plataformas sobre la misma base de datos y publicación de las releases en GitHub |
+| Alexander Osorio | [@alexanderona-jpg](https://github.com/alexanderona-jpg) | Pruebas | Medición del código original, pruebas unitarias, colección de Postman, casos de prueba funcionales, registro de defectos y métricas de producto |
+| Alexander Enrique Orozco Sanjuanelo | [@Alexorozco-U](https://github.com/Alexorozco-U) | Documentación | Requisitos funcionales y no funcionales, documento final en formato IEEE (anteproyecto, normas ISO, reporte métrico, evidencias y conclusiones) y referencias |
 
 ## Estructura
 
