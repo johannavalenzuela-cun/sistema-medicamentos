@@ -184,7 +184,7 @@ Están en [`docs/pruebas/`](docs/pruebas/):
 
 La documentación del proyecto está en la carpeta [`docs/`](docs/):
 
-- [`docs/Documento Final.pdf`](<docs/Documento Final.pdf>): documento final del proyecto en formato IEEE.
+- [`docs/ACA_ Calidad Software _ Informe IEEE.pdf`](<docs/ACA_ Calidad Software _ Informe IEEE.pdf>): documento final del proyecto en formato IEEE.
 - [`docs/Requisitos funcionales y no funcionales.docx`](<docs/Requisitos funcionales y no funcionales.docx>): requisitos del sistema y su estado.
 - [`docs/uml/`](docs/uml/): diagramas UML en draw.io (arquitectura, casos de uso, clases, componentes, despliegue y secuencia).
 - [`docs/bd/`](docs/bd/): modelo de la base de datos en PDF. También se puede ver en [dbdocs](https://dbdocs.io/julian-david-anturi-duque/health-tracker-db?view=table_structure).
